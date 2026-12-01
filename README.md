@@ -6,7 +6,8 @@
 
 - [LLM4EDA](llm4eda/)
 - [标准单元](standard-cell/)
-- [物理设计与三维版图](physical-design/)
+- [物理设计与三维集成](physical-design/)
+- [版图表示学习](layout-representation-learning/)
 - [电路表示学习](circuit-representation-learning/)
 - [EDA 算法](eda-algorithms/)
 - [数据挖掘](data-mining/)
@@ -27,7 +28,7 @@
 | [低算力 EDA 与自动算法研究：选题筛选、已有工作和远程预实验](eda-algorithms/Low_Compute_EDA_AutoResearch_Survey_and_Pilots_20261022.md) | 2026-10-23 第五轮 | 第 17 节纠正诊断补池的工程速度假象并停止该线；新增真实 SQL 反例审查和动态图覆盖维护，推进至自动压缩与按需补全原型；保留强控制、开发集正反结果、WordNet 失败及原创性边界 |
 | [晶体管网络精确综合：完整研究记录与恢复探索](standard-cell/Exact_Transistor_Synthesis_Research_Record_20261023.md) | 2026-10-23 | 记录共享cofactor结构、MiniTNtk/L2L强对照、完整NP类回归及四至六输入实验；含两个真实开发函数的最优12边证据、六输入14边下界、编码负结果与尚未成立的创新点 |
 | [Agentic Physical Design：从芯片级到标准单元级](llm4eda/Agentic_Physical_Design_Chip_to_Standard_Cell_Survey_and_Research_Opportunities_20261106.md) | 2026-11-06 | 核查流程调优、宏单元布局、代码演化及标准单元直接先例；区分发表状态、公开材料和验证终点，分析失败诊断、受限恢复与经验复用，给出强基线、消融、预算和停止条件 |
-| [通用三维版图基础学习模型](physical-design/layout-representation-learning/三维版图基础学习模型_4AR_20261201.md) | 2026-12-01 | 分析多材料三维版图的表示、预训练与评测，并提供 72 项实验的 YAML 规格。 [YAML](physical-design/layout-representation-learning/三维版图基础学习模型_4AR_20261201.yaml) |
+| [通用三维版图基础学习模型](layout-representation-learning/三维版图基础学习模型_4AR_20261201.md) | 2026-12-01 | 分析多材料三维版图的表示、预训练与评测，并提供 72 项实验的 YAML 规格。 [YAML](layout-representation-learning/三维版图基础学习模型_4AR_20261201.yaml) |
 
 第一份讨论选哪个环节；第二份讨论如何从执行经验中持续改进；第三份讨论图表示与预训练能迁移什么；第四份从更广的数据挖掘进展出发，区分热门方向与适合 EDA 的可执行研究问题；第五份介绍三维集成领域，区分开放工具的能力与边界；第六份讨论是否需要替代传统 GNN，以及电路表示应保留的信息、计算方式和值得验证的新方向；第七份聚焦先进工艺和新器件带来的标准单元库问题及开放研究条件；第八份分析不依赖训练模型的 EDA 研究空间，给出近期证据和适合现有标准单元工作基础的选题方案；第九份回答缺少工艺背景与企业资源时，如何取得可信资料、识别关键缺口并开展可验证的新工艺研究。
 
