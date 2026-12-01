@@ -15,7 +15,7 @@
 - 准备严格实验：第 18、19 节。
 - 找原论文和代码：各节就近链接及第 21 节。
 
-相关报告：[LLM 辅助标准单元研究](LLM_Standard_Cell_Research_Survey_and_Proposals_20261020.md)、[轨迹分析、自演进与 RSI](LLM_Trajectory_RSI_Self_Evolution_Standard_Cells_20261021.md)、[图基础模型与电路](Graph_Foundation_Models_Circuit_EDA_Survey_and_Proposals_20261021.md)。本报告补充更广的数据挖掘视角，不重复上一份图模型报告的逐篇综述。
+相关报告：[LLM 辅助标准单元研究](../llm4eda/LLM_Standard_Cell_Research_Survey_and_Proposals_20261020.md)、[轨迹分析、自演进与 RSI](../llm4eda/LLM_Trajectory_RSI_Self_Evolution_Standard_Cells_20261021.md)、[图基础模型与电路](../circuit-representation-learning/Graph_Foundation_Models_Circuit_EDA_Survey_and_Proposals_20261021.md)。本报告补充更广的数据挖掘视角，不重复上一份图模型报告的逐篇综述。
 
 ## 1. 主要结论
 
@@ -224,7 +224,7 @@ Relational Transformer 使用表、列和主外键关系进行建模，研究跨
 
 更可行的研究是学习可复用的结构与行为知识，同时保留尺寸、具体实现和条件的差别。需要比较随机初始化、只用结构预训练、加入行为监督、加入尺寸变化监督，且严格控制预训练数据权限。
 
-**结论：**这条线与你最相关，但本报告不再重复其全部方案，详见[图基础模型报告](Graph_Foundation_Models_Circuit_EDA_Survey_and_Proposals_20261021.md)。
+**结论：**这条线与你最相关，但本报告不再重复其全部方案，详见[图基础模型报告](../circuit-representation-learning/Graph_Foundation_Models_Circuit_EDA_Survey_and_Proposals_20261021.md)。
 
 ## 8. 多模态与物理结构：网表加版图有价值，但不是新颖性本身
 

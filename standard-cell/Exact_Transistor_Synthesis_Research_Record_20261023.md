@@ -1040,7 +1040,7 @@ EPFLcut_cavlc_n6_2的7边下界已完成独立认证。两种partition编码分�
 
 用户明确授权：有希望则继续，无希望则换题。恢复时提出的三个结构方向均未越过完整门槛：共享cofactor消元只有少数开发例的额外效率收益；完整/partial oracle没有端到端优势；强stack接口有正确性反例和条件性理论，但普通路径学习已有先例。继续加排序、时限或类似no-good实验，不会自动产生第三个创新。
 
-本轮另读取仓库中**独立研究线**的 [调研与实验记录 §5–6、§16](https://github.com/yb-hitsz/Research_Project_Analysis/blob/main/Low_Compute_EDA_AutoResearch_Survey_and_Pilots_20261022.md)，并核对其实际checker/阻断代码。这是复用已有证据，不是本轮新跑的实验，也不改写该线的结论。其38个query×4种策略已包含物理net收缩、全部输入的simple path检查、结构阻断与带边界保护的path阻断；另对4个触发实例复测，path变体相对结构阻断的时间比约1.009/1.013，没有增加完成数。它与本线E-partition实现并非字面相同，但已经削弱“更短路径子句会带来稳定收益”的主要动机。本轮取消重复运行，详细映射在 `paper_phase/stack_overlap_review_20261023/README.md`。
+本轮另读取仓库中**独立研究线**的 [调研与实验记录 §5–6、§16](../eda-algorithms/Low_Compute_EDA_AutoResearch_Survey_and_Pilots_20261022.md)，并核对其实际checker/阻断代码。这是复用已有证据，不是本轮新跑的实验，也不改写该线的结论。其38个query×4种策略已包含物理net收缩、全部输入的simple path检查、结构阻断与带边界保护的path阻断；另对4个触发实例复测，path变体相对结构阻断的时间比约1.009/1.013，没有增加完成数。它与本线E-partition实现并非字面相同，但已经削弱“更短路径子句会带来稳定收益”的主要动机。本轮取消重复运行，详细映射在 `paper_phase/stack_overlap_review_20261023/README.md`。
 
 同时纠正讨论中一个未验证的推测：majority3在强H=2时仍有5开关实现 `a(b+c)+bc`，不能把它当成需要6开关的示例。五点固定接口反例仍有效，但必须保留其固定结构条件，不能用来声称一般函数的stack最优成本增加。
 

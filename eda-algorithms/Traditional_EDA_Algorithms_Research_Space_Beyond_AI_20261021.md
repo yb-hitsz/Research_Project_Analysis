@@ -4,7 +4,7 @@
 
 研究问题：如果不做 AI4EDA，不训练 GNN、Transformer、强化学习策略或其他预测模型，现在是否仍能做有价值的 EDA 研究？哪些问题只是成熟，哪些问题确实接近当前设定下的上限？结合标准单元生成、表征和优化的工作基础，应该从哪里切入？
 
-本文以 2024 至 2026 年的 DAC、ICCAD、DATE、ASP-DAC、ISPD、TCAD、TODAES 工作为主，辅以形式化验证和算法领域的一手资料。这里不再限制制程必须小于 7 nm；工艺专题见[上一篇报告](Advanced_Node_Standard_Cell_Libraries_GAA_CFET_Survey_20261021.md)。以下是文献调研和研究判断，不是本次新完成的算法对照实验。
+本文以 2024 至 2026 年的 DAC、ICCAD、DATE、ASP-DAC、ISPD、TCAD、TODAES 工作为主，辅以形式化验证和算法领域的一手资料。这里不再限制制程必须小于 7 nm；工艺专题见[上一篇报告](../standard-cell/Advanced_Node_Standard_Cell_Libraries_GAA_CFET_Survey_20261021.md)。以下是文献调研和研究判断，不是本次新完成的算法对照实验。
 
 ## 1. 先给结论
 

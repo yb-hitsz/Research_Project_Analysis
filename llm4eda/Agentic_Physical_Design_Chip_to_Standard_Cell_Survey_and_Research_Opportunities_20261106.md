@@ -814,7 +814,7 @@ Agent 不能修改参考答案、规则 deck、最终检查脚本、评价阈值
 
 - [LLM 辅助标准单元的方向比较](LLM_Standard_Cell_Research_Survey_and_Proposals_20261020.md)：覆盖标准单元各环节；本篇补充集中核查的近期 Agentic Physical Design 及直接竞争工作。
 - [LLM 轨迹、经验复用与自演进](LLM_Trajectory_RSI_Self_Evolution_Standard_Cells_20261021.md)：本篇把相关思想收敛到可验证的单元失败恢复问题。
-- [传统 EDA 算法的研究空间](Traditional_EDA_Algorithms_Research_Space_Beyond_AI_20261021.md)：若最后发现诊断算法而非 LLM 是主要贡献，应沿这条路线继续，而不是勉强保留 Agent。
-- [缺少工业 PDK 时的新工艺研究策略](Advanced_Process_Research_Without_Foundry_PDK_Sources_Validation_and_Strategy_20261021.md)：用于界定规则完整性、公开平台与工业可制造性的边界。
+- [传统 EDA 算法的研究空间](../eda-algorithms/Traditional_EDA_Algorithms_Research_Space_Beyond_AI_20261021.md)：若最后发现诊断算法而非 LLM 是主要贡献，应沿这条路线继续，而不是勉强保留 Agent。
+- [缺少工业 PDK 时的新工艺研究策略](../standard-cell/Advanced_Process_Research_Without_Foundry_PDK_Sources_Validation_and_Strategy_20261021.md)：用于界定规则完整性、公开平台与工业可制造性的边界。
 
 **归档说明：**本篇只提交调研与研究方案，不包含第三方论文副本、PDK、商业工具、私有网表、服务器凭据或新的实验结果。

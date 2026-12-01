@@ -1,0 +1,3060 @@
+# 自动研究实验规格；全部方案尚未执行。路径/预算中的null需要在真实仓库中配置。
+schema_version: '1.0'
+project: 通用三维版图基础学习模型
+date: '2026-12-01'
+language: zh-CN
+mode: experiment_specification_not_executed
+companion_report: 三维版图基础学习模型_4AR_20261201.md
+report_sha256: b2ade97f0c3cf28a23024d07209584998a11c92fc3028b79cbb7b5ae9c139e40
+research_question: 多材料三维版图的细粒度结构能否被一套可查询、可迁移的共享编码器保留，并在表达等价、真实物理变化和未见组合间建立正确区分？
+scope:
+  primary_objects:
+  - 名义BEOL/MOL互连
+  - via/contact
+  - 介质及衬底
+  - 完整局部边界与材料界面
+  primary_outputs:
+  - 局部多尺度表示
+  - 点/面/对象/对象对/路径/区域查询
+  - 同一几何预训练checkpoint的跨任务适配
+  primary_transfer_tasks:
+  - 明确参考与端口的3D电容
+  - 有热源/初值/BC的瞬态热场
+  optional_later_tasks:
+  - PPA
+  - 外部网表联合
+  - 高频响应
+  - 热应力
+  - FEOL器件细节
+  - 3D-IC封装
+  insufficient_as_main_claim:
+  - 逐工艺层独立二维提特征再拼接
+  - 纯三维统计摘要
+  - 只换主干名称
+  - 每任务独立从零训练而无共享表示证据
+execution_semantics:
+  current_status: All 72 entries are proposed, not run.
+  dependencies: artifact_or_protocol_available_not_positive_result
+  dependency_notes:
+  - 可以由固定强基线提供前置能力
+  - 负结果产物可满足依赖
+  - D01/D02可并列或替换，保留同信息同预算控制
+  - 来源分组与测试隔离是全局前置，不等待I06
+  - P15/P16任务链可以用P03基线提前建立
+  single_primary_mechanism_per_pilot: true
+  failed_candidate_must_not_block_baseline_transfer: true
+  run_registration_required: true
+  existing_code_audit_required: true
+  execution_requires_repository_configuration: true
+  activation_note: 根据后续用户任务及仓库环境配置执行；本交付未启动训练。
+runtime_configuration:
+  repository_path: null
+  data_root: null
+  output_root: null
+  hardware: null
+  total_gpu_hours: null
+  total_label_compute_hours: null
+  storage_limit_gb: null
+  max_concurrent_runs: null
+  seed_list: null
+  solver_versions: {}
+  baseline_commits: {}
+  do_not_treat_null_as_zero_or_unlimited: true
+global_guards:
+- id: G01
+  rule: 数据表示、名义重建、离散采样和latent保真分别记录，不能把精确GDS等同无损学习特征。
+- id: G02
+  rule: 区分layer/datatype/purpose、材料参数、几何、连接及任务条件；缺失标为缺失，不虚构真实PDK参数。
+- id: G03
+  rule: 严格geometry-OOD按母设计/生成模板分组，所有裁剪、镜像、材料、BC与离散化变体继承分组。
+- id: G04
+  rule: 预训练教师、归一化、主动标注和自适应搜索仅使用训练侧；development OOD与封存测试分开。
+- id: G05
+  rule: 已见几何的新材料/BC是条件泛化，不能重命名为几何OOD。无标签测试几何预训练单列transductive设定。
+- id: G06
+  rule: 纯重表达需核对材料分区、端口和来源语义；真实材料/尺寸/接触改变重新求标签。
+- id: G07
+  rule: G0/G1/G2信息层级固定并分报；预测连通时不能直接输入完整连通分量答案。
+- id: G08
+  rule: 所有mask目标审计bbox、中心、冗余坐标、ID和metadata答案旁路；冻结probe限制原始几何旁路。
+- id: G09
+  rule: query-only、随机冻结、固定小头、参数/成本匹配与精确几何算法控制齐备；几何查询正确不等于工业收益。
+- id: G10
+  rule: 完整线性Maxwell C在固定导体/材料/参考/外域BC下不随本次激励电压改变；终端约化与完整矩阵区分。
+- id: G11
+  rule: 接触翻转后重建导体分量/端口映射；已短接部件不能施加独立不同电压；矩阵差分先核对物理语义。
+- id: G12
+  rule: 电容耦合图可以跨绝缘间隙，不等于导电连接图；self/coupling及小值误差分报。
+- id: G13
+  rule: 裁剪标签声明局部受控BVP或已知整芯片上下文；未知窗外连接/环境不自动断开、浮置、真空或绝热。
+- id: G14
+  rule: 热任务提供K、rho*cp、热源、初值、BC与时间；合成假设与PDK支持参数分报，紧凑模型与FEM不混报。
+- id: G15
+  rule: 所有物理标签保存求解器、版本、几何、材料、端口、参考、域/网格/时间步及收敛记录。
+- id: G16
+  rule: 目标场/残差驱动的自适应mesh及最终误差档位默认只进label/provenance；用于encoder时单列额外输入和成本。
+- id: G17
+  rule: 任意旋转、尺度归一化或界面法向翻转都先定义标量/向量/侧别和工艺轴的正确变换。
+- id: G18
+  rule: counterfactual仅对未变内禀几何分支要求一致；其他对象虽未移动，其上下文/物理状态也可变化。
+- id: G19
+  rule: N、密度、域体积按定义联动；采用受约束协议，不声称三者可独立固定/变化。
+- id: G20
+  rule: 同checkpoint迁移与leave-task-family-out分开；geometry、cap、heat预训练臂不能混称同一权重。
+- id: G21
+  rule: 最小有意义改善delta_min由训练/验证pilot与数值不确定性确定，最终测试前冻结。
+- id: G22
+  rule: 负结果、无结论、实现错误与输入不充分分开记录；脚本存在、启动成功、loss下降不构成方法成功。
+input_levels:
+  G0: 几何+材料+工艺接触规则，不给外部电路连通答案
+  G1: G0+确定性几何接触/结构拓扑；probe信息边界显式记录
+  G2: G1+可追溯外部网表/端子映射；作为可选增量设定
+data_plan:
+  D0: 可手查的解析几何/界面/连接；先20–50个最小见证样例，再扩大几何池
+  D1: 受控3D物理结构；100–300个pilot用于估算标签成本和数值不确定性，非固定最优规模
+  D2: 优先核查CapBench三维原始数据、开源库或OpenROAD来源；保留母设计和stack
+  capbench_note: 3D窗口，可作优先数据来源；先核对归档字段、完整矩阵覆盖、参考及局部连接语义。
+  attentioncap_note: 2D截面方法/数据，单独使用，不冒充3D标签。
+  references:
+  - R03
+  - R40
+  - R43
+  - R44
+  - R45
+  - R46
+  - R55
+  - R56
+witness_suites:
+- id: W01
+  fixed: XY投影与对象数
+  vary: 厚度/垂直间隙
+  question: 连续Z是否被使用
+- id: W02
+  fixed: 线的投影
+  vary: via终止层/落位
+  question: 投影相交与实际连接
+- id: W03
+  fixed: 目标导体对
+  vary: 第三体位置/物性
+  question: 环境与多体关系
+- id: W04
+  fixed: 完整物理结构
+  vary: 浮置/接地终端约束
+  question: 约化响应而非完整C变化
+- id: W05
+  fixed: 导体、材料集合/总比例
+  vary: 介质分布
+  question: 界面位置与统计摘要
+- id: W06
+  fixed: 几何
+  vary: 物性系数
+  question: 材料参数敏感性
+- id: W07
+  fixed: 物理结构及语义
+  vary: 分面/mesh/顺序/别名
+  question: 表达等价
+- id: W08
+  fixed: 已见局部关系
+  vary: 连接链/桥/分支组合
+  question: 组合泛化
+- id: W09
+  fixed: bbox/体积及选定摘要
+  vary: 凹口/孔洞/局部轮廓
+  question: 完整几何保留
+- id: W10
+  fixed: 局部主体
+  vary: 外部环境/halo/参考边界
+  question: 覆盖和远程作用
+- id: W11
+  fixed: 物理结构
+  vary: 规则/查询条件
+  question: 结构与任务条件分工
+- id: W12
+  fixed: 主体几何
+  vary: 窄缝/接触/微断开
+  question: 连续几何与离散拓扑变化
+generalization_protocols:
+  S1: 独立母设计/库/生成器留出
+  S2: 未见原语组合/连接
+  S3: 尺寸参数范围和组合留出
+  S4: 材料参数/材料对/界面配置留出
+  S5: 分面/mesh/点密度/导出方式留出
+  S6: 纯别名、真实换stack、真实换PDK分级
+  S7: 预训练未用标签的任务族
+  S8: 数量/密度/域大小等受约束复杂度留出
+fairness_controls:
+- 相同输入与不同机制的对照，与新增信息消融分开
+- early/late跨对象交互固定token、参数和预算
+- 强2D/2.5D含z和跨层attention，不能只比较弱独立拼接
+- MAE/JEPA同数据同mask/预算并审计decoder
+- 电容encoder与结构化head做2x2归因
+- 冻结/adapter/全微调各自与scratch及随机冻结对照
+- 给标签数量/求解预算与全流程成本曲线，保留临界小结构分桶
+shared_checkpoint_protocol:
+  geometry_pretrained_arm:
+    checkpoint_id: theta_geometry
+    physics_label_pretraining: false
+    adapt_independently_to:
+    - 3D_capacitance
+    - transient_heat
+  cap_to_heat_arm:
+    checkpoint_id: theta_cap
+    source_family: 3D_capacitance
+    held_out_target: transient_heat
+  heat_to_cap_arm:
+    checkpoint_id: theta_heat
+    source_family: transient_heat
+    held_out_target: 3D_capacitance
+  within_each_arm:
+  - frozen
+  - adapter
+  - full_finetuning
+  claims_limit: 两类任务的迁移证据，不等于全波电磁、TCAD和任意多物理统一。
+priority_definition:
+  P0: 首轮优先
+  P1: 根据瓶颈与证据推进
+  P2: 后续高成本/高风险探索
+kind_definition:
+  迁移: 已有机制/旧课题的三维适配
+  增量: 相对已有记录的新机制组合，非全球首创声明
+  诊断: 排除错误解释
+relative_cost_definition:
+  L: 相对较低
+  M: 相对中等
+  H: 相对较高；不代表确定GPU时间
+first_round_packages:
+- id: P01
+  experiment_ids:
+  - E01
+  - I05
+  question: 数据与真值是否可信？
+  deliverable_or_decision: 单位、材料、几何、连接和求解收敛报告
+- id: P02
+  experiment_ids:
+  - I02
+  - I08
+  question: 输入是否可辨？任务是否有旁路？
+  deliverable_or_decision: 三维见证集、统计／解析／query-only 基线
+- id: P03
+  experiment_ids:
+  - A01
+  - H04
+  question: 哪个简单原生三维骨干可靠？
+  deliverable_or_decision: typed GNN／B-rep／点模型固定控制组
+- id: P04
+  experiment_ids:
+  - I01
+  - B01
+  - B05
+  question: 模型是否使用物性与角色？
+  deliverable_or_decision: 同几何多材料、ID／参数／角色消融
+- id: P05
+  experiment_ids:
+  - A02
+  - C01
+  question: 显式界面与关系类型有无价值？
+  deliverable_or_decision: 同信息条件的拼接与界面消息对照
+- id: P06
+  experiment_ids:
+  - C02
+  question: 局部跨实体关系何时被丢失？
+  deliverable_or_decision: 早池化／晚交互的逐层诊断
+- id: P07
+  experiment_ids:
+  - E05
+  - B03
+  question: 精度、尺度和规则尺度如何保留？
+  deliverable_or_decision: 小编辑可辨性与单位一致性
+- id: P08
+  experiment_ids:
+  - E02
+  - E03
+  - D07
+  question: 分面与定向变化是否造成伪差异？
+  deliverable_or_decision: 规范化、等变和一致性学习对照
+- id: P09
+  experiment_ids:
+  - D01
+  - D02
+  question: 强 MAE／JEPA 基线到什么水平？
+  deliverable_or_decision: 同数据、同预算预训练比较
+- id: P10
+  experiment_ids:
+  - D03
+  - D05
+  question: 界面 mask 与query目标是否有增量？
+  deliverable_or_decision: 新材料组合及局部读取结果
+- id: P11
+  experiment_ids:
+  - C03
+  - E06
+  question: 三维与第三体信息是否真正被使用？
+  deliverable_or_decision: 同投影／同pair统计的困难测试
+- id: P12
+  experiment_ids:
+  - C04
+  - E07
+  - E08
+  question: 能否迁移到新连接组合与规模？
+  deliverable_or_decision: 受约束的数量／密度／跨度外推
+- id: P13
+  experiment_ids:
+  - F01
+  - G01
+  question: query memory 与细结构保护是否有效？
+  deliverable_or_decision: 精度—token—成本曲线
+- id: P14
+  experiment_ids:
+  - H01
+  - H02
+  question: 既有二维encoder能否帮助三维？
+  deliverable_or_decision: 局部蒸馏与三维私有信息保持
+- id: P15
+  experiment_ids:
+  - F04
+  - F08
+  question: 表征能否改善3D电容任务？
+  deliverable_or_decision: 少标签迁移与encoder/head 2×2归因
+- id: P16
+  experiment_ids:
+  - F05
+  question: 同一几何权重能否迁移瞬态热？
+  deliverable_or_decision: 共同checkpoint的第二类任务证据
+- id: P17
+  experiment_ids:
+  - F06
+  - H06
+  question: 表征通用性与适配方式如何？
+  deliverable_or_decision: 留一任务族、冻结／adapter／FT矩阵
+- id: P18
+  experiment_ids:
+  - I03
+  - I06
+  question: 是否跨stack、PDK和真实来源有效？
+  deliverable_or_decision: 不同泛化等级的独立报告
+recommended_routes:
+- id: R-A
+  priority: 1
+  focus: 界面结构与查询预训练
+  experiment_ids:
+  - A01
+  - A02
+  - C01
+  - C02
+  - B01
+  - D03
+  - D05
+  - F01
+- id: R-B
+  priority: 2
+  focus: 工艺条件与受控变化
+  experiment_ids:
+  - B01
+  - B04
+  - B05
+  - D06
+  - E06
+  - E07
+  - I01
+  - I03
+- id: R-C
+  priority: 3
+  focus: 表达等价与精细几何
+  experiment_ids:
+  - A08
+  - E02
+  - E03
+  - E05
+  - D07
+  - G01
+  - G02
+  - F01
+budget_allocation_starting_point:
+  is_measured_optimum: false
+  data_quality: 0.1
+  strong_baselines: 0.2
+  single_mechanism_pilots: 0.35
+  transfer_and_ood_replication: 0.25
+  independent_confirmation: 0.1
+decision_policy:
+  minimum_meaningful_improvement: null
+  set_threshold_using: training_validation_pilot_and_label_uncertainty
+  freeze_before: sealed_final_test
+  evidence_states:
+  - supported
+  - inconclusive
+  - negative
+  - invalid
+  - blocked
+  cannot_claim_success_from:
+  - script_exists
+  - process_started
+  - loss_decreases
+  - one_best_seed
+  - embedding_visualization_only
+  retain_all_registered_runs: true
+  final_test_access: after_freezing_method_checkpoint_selection_and_metrics
+sample_contract_template:
+  scene_id: null
+  parent_design_id: null
+  generator_family: null
+  split_group: null
+  source:
+    gds_hash: null
+    pdk_version: null
+    reconstruction_version: null
+  geometry:
+    xy_dbu_in_meters: null
+    z_parameter_source: null
+    precision_and_tolerance: null
+    source_to_body_map: null
+    source_to_interface_map: null
+    cropped_boundary_entities: []
+    crop_problem_semantics: null
+    outside_connectivity_and_environment: null
+  materials:
+    values_and_units: null
+    constitutive_validity: null
+    parameter_sources: null
+    missing_fields: []
+    synthetic_or_pdk_supported: null
+  query:
+    task_family: null
+    terminals_and_reference: null
+    conductor_component_and_edit_mapping: null
+    excitation_boundary_initial_conditions: null
+    time_or_frequency: null
+  label:
+    dimension: null
+    solver_and_version: null
+    mesh_domain_time_step: null
+    convergence_and_uncertainty: null
+    label_hash: null
+  encoder_input_policy:
+    allowlisted_fields: []
+    mesh_generation_policy: null
+    uses_solution_adaptive_mesh: false
+    solver_assisted_setting: false
+run_contract_template:
+  run_id: null
+  experiment_id: null
+  parent_baseline: null
+  code_commit: null
+  environment_lock: null
+  data_manifest_hash: null
+  split_manifest_hash: null
+  input_fields_hash: null
+  initial_checkpoint_hash: null
+  pretraining_label_families: []
+  adaptation_mode: null
+  query_or_probe_information_policy: null
+  seed: null
+  parameters: null
+  budget:
+    preprocessing_cpu_hours: null
+    label_cpu_or_gpu_hours: null
+    pretraining_gpu_hours: null
+    adaptation_gpu_hours: null
+    inference_latency: null
+    peak_memory: null
+    tokens_per_scene: null
+  metrics:
+    primary_validation: null
+    development_ood: null
+    critical_structure_groups: null
+    final_test: null
+    confidence_interval: null
+  decision:
+    evidence: null
+    reason: null
+    next_action: null
+experiments:
+- id: A01
+  title: 完整挤出实体／B-rep 的局部边界基线
+  family: 三维载体、实体与界面
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - E01
+  - I02
+  hypothesis: 完整边界在局部查询中应比复杂形状的质心或bbox摘要保留更多信息。
+  intervention: 从已有三维实体构建迁移，保留环、孔洞、边和面内几何；使用typed MPNN或简洁边界encoder。
+  minimal_experiment: 用同面积、同bbox、不同凹口/孔洞的三维实体，以及原生棱柱建立匹配数据；固定输入范围和任务头。
+  controls:
+  - 复杂面摘要
+  - 完整边界
+  - 参数匹配的点/体素模型
+  primary_metrics:
+  - 局部边界距离误差
+  - 薄结构辨识
+  - 冻结查询准确率
+  promotion_or_stop_rule: 完整输入可辨、冻结局部读取有增益才进入大数据；若无增益先定位池化或采样损失。
+  risks:
+  - 长方体bbox本身可以精确，不把其当有损反例
+  - 采样点或token数变化带来容量混杂
+  references:
+  - R06
+  - R07
+  - R08
+- id: A02
+  title: 显式双侧材料界面复形
+  family: 三维载体、实体与界面
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A01
+  - B01
+  hypothesis: 实体与界面的两侧归属，比单侧材料类别更适合表达材料空间作用。
+  intervention: 增加region–interface–edge状态，界面携带两侧材料、方向、接触类型和来源。
+  minimal_experiment: 相同导体及材料总体比例，改变界面位置；另使各模型获得同样双侧信息，比较拼接与界面消息机制。
+  controls:
+  - 仅material ID
+  - 数值材料拼接
+  - 显式双侧界面
+  primary_metrics:
+  - 界面查询误差
+  - 材料布局留出
+  - 少标签物理误差
+  promotion_or_stop_rule: 增益需同时出现在界面困难集和至少一个迁移任务；若仅识别层号则回查数据。
+  risks:
+  - 共享界面重复计数
+  - 材料在空间交换和界面记录方向交换混淆
+  references:
+  - R04
+  - R27
+  - R28
+- id: A03
+  title: 体—面—边多粒度状态联动
+  family: 三维载体、实体与界面
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A02
+  hypothesis: 不同维度的结构状态可以分别保留体材料、面间作用和边角细节。
+  intervention: 多轮edge↔face↔region传播，保留细粒度状态并与face-only模型比较。
+  minimal_experiment: 组合薄壳、带孔体、三材料交线与contact边缘；共用预训练目标和各级轻量读出。
+  controls:
+  - face-only
+  - 只做一次层级汇总
+  - 多轮双向联动
+  primary_metrics:
+  - 边角/界面分桶误差
+  - 跨任务冻结读出
+  - 计算成本
+  promotion_or_stop_rule: 在等预算下改善特定细结构且无明显迁移退化才保留。
+  risks:
+  - 形式上多层次但消息仅重复统计
+  - 非流形或退化边界数据有误
+  references:
+  - R04
+  - R06
+  - R30
+- id: A04
+  title: 边界—介质体域双向三维传播
+  family: 三维载体、实体与界面
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: H
+  dependencies:
+  - A02
+  - F04
+  hypothesis: 介质空间分布难以由局部导体表面属性完整使用时，体域交互有额外价值。
+  intervention: 边界精确分支与自适应介质单元交换消息，体域按材料传播后回到界面。
+  minimal_experiment: 固定导体，只改变非均匀介质分布；先做小窗口，再比较电容与热任务。
+  controls:
+  - 边界-only
+  - 增加全局材料统计
+  - 均匀体域
+  - 双向局部体域
+  primary_metrics:
+  - 异质介质误差
+  - 界面近场误差
+  - 内存/预处理耗时
+  promotion_or_stop_rule: 若只对单一物理任务有益，将其定位为任务适配器；无增益且成本高则停止扩展。
+  risks:
+  - 介质网格填充后不再稀疏
+  - 物理边界/标签精度混杂
+  references:
+  - R22
+  - R23
+  - R38
+- id: A05
+  title: 共形体网格作为结构与物理强对照
+  family: 三维载体、实体与界面
+  priority: P1
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: H
+  dependencies:
+  - A02
+  - I05
+  hypothesis: 与材料接口一致的体网格能揭示仅表面建模的实际缺口。
+  intervention: 使用有材料physical groups的tetra/hexa mesh，保留边界和体单元，接MeshGraphNets类encoder。
+  minimal_experiment: 同一精确场景生成两种网格精度，测试训练/推理网格变化；只在小窗口启动。
+  controls:
+  - 表面模型
+  - 共形体网格
+  - 不对齐接口的粗体素
+  primary_metrics:
+  - 跨网格误差
+  - 薄层/界面误差
+  - 成本与精度Pareto
+  promotion_or_stop_rule: 只有额外结构信息带来稳定收益才扩大场景；网格成本超预算则保留教师用途。
+  risks:
+  - mesh density泄漏标签档位
+  - 极薄层导致元素暴涨
+  references:
+  - R05
+  - R22
+  - R42
+- id: A06
+  title: Octree cut-cell 与精确边界联合
+  family: 三维载体、实体与界面
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: H
+  dependencies:
+  - A01
+  - G01
+  hypothesis: 自适应空间单元可减少背景成本，同时保留关键细几何。
+  intervention: 叶子保留真实bounds、材料分区和切割边界片；精确边界分支不随体素合并丢失。
+  minimal_experiment: 固定峰值显存和推理时间比较均匀体素、octree占据、octree+精确边界。
+  controls:
+  - 均匀稀疏3D
+  - 普通octree
+  - cut-cell混合
+  primary_metrics:
+  - 最窄gap错误
+  - via连通错误
+  - 显存/吞吐
+  promotion_or_stop_rule: 必须在相同资源下改善关键结构；只改善平均背景IoU不足以晋级。
+  risks:
+  - 占据率不能唯一恢复几何
+  - 粗细单元邻接和测度错误
+  references:
+  - R21
+  - R04
+- id: A07
+  title: 多材料隐式查询场作为辅助表示
+  family: 三维载体、实体与界面
+  priority: P1
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A01
+  - D05
+  hypothesis: 带材料归属的连续查询，比单一union SDF能提供更丰富的局部读取。
+  intervention: 预测材料占据、选定界面距离和区域身份；保留显式源几何，不以神经场替代数据真值。
+  minimal_experiment: 相同外表面、内部材料分区不同的布局；比较不同query密度与新位置读取。
+  controls:
+  - union SDF
+  - 每材料occupancy
+  - 界面条件query
+  primary_metrics:
+  - 薄材料召回
+  - 界面定位
+  - 任意位置读出误差
+  promotion_or_stop_rule: 细结构与下游有共同收益则作为memory分支；仅重建好不说明通用性。
+  risks:
+  - 材料边界侧别不唯一
+  - 连续输出不保证信息无损
+  references:
+  - R23
+  - R24
+  - R27
+- id: A08
+  title: 几何与工艺来源双通路
+  family: 三维载体、实体与界面
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A01
+  - B05
+  hypothesis: 物理几何等价与工艺角色差异可以由两条可对齐通路同时保留。
+  intervention: 几何通路使用规范实体，来源通路保留mask/purpose/派生映射，局部查询条件化融合。
+  minimal_experiment: 几何不变的分割变化，以及几何相同但真实role不同的两类任务共同评估。
+  controls:
+  - geometry-only
+  - provenance-only
+  - 直接混合
+  - 双通路
+  primary_metrics:
+  - 分割稳定性
+  - role条件任务
+  - 新PDK适配
+  promotion_or_stop_rule: 两类信息均可读且alias测试稳定才保留；若来源分支独自猜完标签需重新划分。
+  risks:
+  - 规范化删掉真实材料/端子边界
+  - role数据本身不可靠
+  references:
+  - R02
+  - R09
+- id: B01
+  title: 层编号、材料类别与物性数值分离
+  family: 材料、工艺与规则语义
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: L
+  dependencies:
+  - E01
+  - I01
+  hypothesis: 跨stack能力需要使用物性与几何，单独层ID只适合固定映射。
+  intervention: 比较layer-ID、material-ID、数值参数和联合输入，所有缺失值带mask。
+  minimal_experiment: 同几何多参数样本；一组只重命名ID，另一组真正改变stack/物性。
+  controls:
+  - ID-only
+  - numeric-only
+  - ID+numeric
+  - 删除材料
+  primary_metrics:
+  - alias一致性
+  - 参数插值/外推
+  - 材料变化响应
+  promotion_or_stop_rule: 参数真正改变时能响应、纯重命名时稳定；两者任一失败先修输入与训练分布。
+  risks:
+  - 材料属性单位混用
+  - 固定层模板让实验过易
+  references:
+  - R01
+  - R02
+  - R03
+- id: B02
+  title: 材料条件化局部消息核
+  family: 材料、工艺与规则语义
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A01
+  - B01
+  hypothesis: 材料对对象间关系的调制应发生在交互阶段，而不只在输出头。
+  intervention: 用两侧物性调制局部消息的权重/值/核，比较拼接和FiLM式条件化。
+  minimal_experiment: 保持几何相似度分布，留出材料对组合；共享同样参数编码和主干。
+  controls:
+  - 末端材料拼接
+  - 输入拼接
+  - 局部消息条件化
+  primary_metrics:
+  - 未见材料对误差
+  - 几何probe保留
+  - 条件敏感性
+  promotion_or_stop_rule: 只在固定训练材料ID上好不晋级；需至少一个未见组合的稳定增益。
+  risks:
+  - 额外参数容量
+  - 将材料参数误当普适物理相互作用公式
+  references:
+  - R26
+  - R27
+- id: B03
+  title: 绝对物理尺度与规则相对尺度并行
+  family: 材料、工艺与规则语义
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: L
+  dependencies:
+  - E01
+  hypothesis: 物理任务需要绝对尺寸，规则任务还可利用相对于工艺阈值的尺度。
+  intervention: 保留nm/μm物理尺寸；单独提供pitch/规则尺度归一化通路，规则数值仅在相应任务使用。
+  minimal_experiment: 相同形状不同真实尺寸；相同规则比例不同stack；单位重写作等价对。
+  controls:
+  - 绝对-only
+  - 独立单位盒归一化
+  - 绝对+相对
+  primary_metrics:
+  - 尺寸MAE
+  - 尺度外推
+  - 规则/物理任务分别表现
+  promotion_or_stop_rule: 同时保留尺寸与跨规则读取才采用；真实缩放被当不变时停止该增强。
+  risks:
+  - 过早BF16量化
+  - 阈值或真实margin泄漏probe答案
+  references:
+  - R52
+  - R01
+- id: B04
+  title: 可变层数的工艺堆叠图
+  family: 材料、工艺与规则语义
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - B01
+  hypothesis: 连续高度与有类型的stack关系，比固定长度layer位置表更适合新层数。
+  intervention: 工艺图以材料level/接口为节点，携带z、厚度、连接允许关系，并与实体局部对齐。
+  minimal_experiment: 训练短stack，测试新增层数、不同厚度组合；区分数学合成stack与真实PDK。
+  controls:
+  - 固定layer embedding
+  - 数值z-only
+  - stack图条件
+  primary_metrics:
+  - 新层数误差
+  - 材料/层序组合
+  - 实体局部查询
+  promotion_or_stop_rule: 需在相同输入信息下比较结构化图与MLP条件；只多给信息的结果单独标记。
+  risks:
+  - 随意stack产生不可制造样本
+  - 层角色与z高度仍强相关
+  references:
+  - R02
+  - R03
+  - R26
+- id: B05
+  title: 材料、用途与电气身份分路
+  family: 材料、工艺与规则语义
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: L
+  dependencies:
+  - B01
+  hypothesis: 同材不同role、同role不同材，需要不同可读通道。
+  intervention: 分开material参数、process purpose、net/terminal角色，限制任意ID作为可学习捷径。
+  minimal_experiment: 几何/物性固定而终端条件变化；材料变化但规则角色固定；分别测试相关与无关输出。
+  controls:
+  - 单type embedding
+  - 分路后拼接
+  - 分路条件交互
+  primary_metrics:
+  - 角色条件响应
+  - 材料不相关任务稳定性
+  - 重命名测试
+  promotion_or_stop_rule: 用受控变化验证通道分工；不以特征可视化宣称因果解耦。
+  risks:
+  - G1完整连通标签泄漏G0连接任务
+  - 接地/浮置被错误标为固有材料
+  references:
+  - R01
+  - R03
+- id: B06
+  title: 温频依赖与各向异性物性条件
+  family: 材料、工艺与规则语义
+  priority: P2
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: H
+  dependencies:
+  - B02
+  - F03
+  hypothesis: 材料张量及条件函数可以扩展参数泛化，但需要明确适用方程。
+  intervention: 用正定参数化的热导张量或有来源的频率/温度系数，条件头读取当前有效参数。
+  minimal_experiment: 先从旋转各向异性热传导小例开始，再考虑频域响应；几何固定并改变条件。
+  controls:
+  - 标量常系数
+  - 张量输入
+  - 条件函数输入
+  primary_metrics:
+  - 坐标变换协变
+  - 条件外推
+  - 正定/物理一致性
+  promotion_or_stop_rule: 有可信参数和数值标签后才启动；超出本构有效区间不计模型泛化失败。
+  risks:
+  - 固定缓存被用于已改变物性的条件
+  - 参数化限制排除了真实材料
+  references:
+  - R41
+  - R42
+  - R47
+- id: B07
+  title: 未知物性与来源可信度
+  family: 材料、工艺与规则语义
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - B01
+  - I05
+  hypothesis: 显式缺失标记和来源能够减少把假设当真值的过度自信。
+  intervention: 输入missing/provenance与参数范围，训练预测区间或不确定度；known与unknown分层评估。
+  minimal_experiment: 从完整数据有控制地隐藏厚度/介电常数，比较填零、均值与缺失条件模型。
+  controls:
+  - 零填充
+  - 均值插补
+  - missing mask
+  - 范围条件
+  primary_metrics:
+  - 误差-覆盖曲线
+  - 区间校准
+  - 缺失比例分桶
+  promotion_or_stop_rule: 报告校准与有效预测范围，不把区间当保证；若缺关键信息不可辨应标记不可辨。
+  risks:
+  - provenance变成测试源ID捷径
+  - 未知与真实零值混同
+  references:
+  - R02
+  - R03
+- id: B08
+  title: 规则条件化的结构读取
+  family: 材料、工艺与规则语义
+  priority: P1
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: L
+  dependencies:
+  - A01
+  - B03
+  hypothesis: 共享几何可服务不同规则，而规则阈值不应被固化进全部特征。
+  intervention: 任务头读取rule类型/参数与局部memory，输出违例位置或关系；保留源mask几何。
+  minimal_experiment: 同几何换enclosure/spacing阈值，物理标签不变；同规则换物性另测。
+  controls:
+  - 精确规则执行器
+  - 阈值+简单属性
+  - 共享encoder查询
+  primary_metrics:
+  - 局部违例召回/定位
+  - 跨规则参数
+  - 任务头容量
+  promotion_or_stop_rule: 定位为表征/适配测试；若任务直接是已给gap与阈值比较，不能作主要方法证据。
+  risks:
+  - 3D欧氏距离不等于所有工艺DRC
+  - 标注由答案型输入直接生成
+  references:
+  - R01
+  - R54
+- id: C01
+  title: incidence、接触与空间作用分类型传播
+  family: 空间关系、连接与组合机制
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A01
+  hypothesis: 不同关系承担不同语义，混成一种邻接会妨碍跨任务迁移。
+  intervention: 建立实体内拓扑、真实接触和非接触近邻三类消息，并保留关系来源。
+  minimal_experiment: 同距离的接触/绝缘/同体边界对照；比较连接与电容查询。
+  controls:
+  - 统一邻接
+  - 仅接触图
+  - 仅空间图
+  - 类型化组合
+  primary_metrics:
+  - 连接F1
+  - 空间关系误差
+  - 冻结物理迁移
+  promotion_or_stop_rule: 需确认增益来自类型而非边数增加；图答案泄漏时另用G0设置。
+  risks:
+  - 将kNN视为导通
+  - 器件接触被误当理想短路
+  references:
+  - R06
+  - R03
+- id: C02
+  title: 跨实体细粒度交互前移
+  family: 空间关系、连接与组合机制
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A01
+  - C01
+  hypothesis: 在实体池化前交互，能保留相向面和局部间隙的归属。
+  intervention: 把跨对象消息放在face/edge级，再粗化；与先solid/net pooling再交互比较。
+  minimal_experiment: 长导体局部接近、错位端部与局部介质变化；固定参数和近似计算预算。
+  controls:
+  - 早池化
+  - 晚池化
+  - 更多token但无跨对象消息
+  primary_metrics:
+  - 局部关系误差
+  - 第三体困难集
+  - 下游增益/成本
+  promotion_or_stop_rule: 无消息但同token控制必须保留，排除只是分辨率增加。
+  risks:
+  - N平方面关系成本
+  - 近邻构造选择了标签相关对象
+  references:
+  - R06
+  - R08
+- id: C03
+  title: 具有归属的三体／共享界面关系
+  family: 空间关系、连接与组合机制
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - C01
+  - C02
+  - I02
+  hypothesis: 对象对关系读取第三体上下文，可学习屏蔽和材料夹层组合。
+  intervention: 保留(A,B)关系状态，并以共享实体/界面构造稀疏三元更新。
+  minimal_experiment: A/B固定，改变C的位置/材料/终端条件；保持简单统计匹配，留出三元组合。
+  controls:
+  - pair-only
+  - 普通多轮MPNN
+  - 显式三元关系
+  primary_metrics:
+  - 组合留出
+  - 目标pair响应
+  - 全局上下文依赖
+  promotion_or_stop_rule: 必须超过有边类型的普通MPNN才主张高阶模块价值；不预设屏蔽单调标签。
+  risks:
+  - 三元组数量爆炸
+  - 把接地/浮置条件漏出输入
+  references:
+  - R30
+  - R38
+  - R39
+- id: C04
+  title: 跨层连接链的共享递归更新
+  family: 空间关系、连接与组合机制
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - C01
+  hypothesis: 在短链上学习共享关系运算，有机会迁移到新via链和分支数。
+  intervention: 沿接触/端点关系迭代更新，记录路径与局部瓶颈；不用固定层数槽位。
+  minimal_experiment: 训练短链、测试长链和未见桥接组合；分别固定密度、跨度与对象数。
+  controls:
+  - 固定深度MPNN
+  - 更深同架构
+  - 共享递归
+  - 精确图算法
+  primary_metrics:
+  - 单关系准确率
+  - 整链成功率
+  - 长度分桶
+  promotion_or_stop_rule: 同时分析局部错误及相关性；p^m仅作独立同成功率近似，不作为必然规律。
+  risks:
+  - 迭代步数额外计算混杂
+  - 已给完整组件ID泄漏
+  references:
+  - R06
+  - R30
+- id: C05
+  title: 持续的关系token与对象状态互更新
+  family: 空间关系、连接与组合机制
+  priority: P1
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - C01
+  hypothesis: 固定edge bias难以容纳随上下文变化的关系，持续关系状态可能有用。
+  intervention: 对象与对象对各有状态，层间互相更新；关系包含明确source/target归属。
+  minimal_experiment: 关系局部统计相同、连接或第三体不同的样本；对比静态bias、edge feature和动态关系。
+  controls:
+  - 静态attention bias
+  - 标准edge-update GNN
+  - 关系token
+  primary_metrics:
+  - 关系可读性
+  - 组合留出
+  - 额外计算
+  promotion_or_stop_rule: 标准edge-update强基线不可省略；若只是同机制换名，则记录为工程对照。
+  risks:
+  - 全pair矩阵显存
+  - 节点重编号改变关系索引
+  references:
+  - R30
+  - R06
+- id: C06
+  title: 近场精细与远场稀疏作用
+  family: 空间关系、连接与组合机制
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - C02
+  - I02
+  hypothesis: 有限局部半径会遗漏部分非接触作用，远处粗上下文可弥补。
+  intervention: 近场用精确face关系，远场用区域/实体层次token，双向交换。
+  minimal_experiment: 固定核心几何改变远处导体/热边界；先做halo收敛，再改网络连接。
+  controls:
+  - 局部-only
+  - 全局池化广播
+  - 层级远场
+  - 可承受小规模全attention
+  primary_metrics:
+  - 上下文半径曲线
+  - 远场困难集
+  - 计算复杂度
+  promotion_or_stop_rule: 先确认输入包含足够外部信息；裁剪问题未解决时不归因于网络。
+  risks:
+  - 粗远场混掉端口身份
+  - 输入域与标签域不一致
+  references:
+  - R23
+  - R24
+  - R38
+- id: C07
+  title: 接触临界点的离散与连续双通路
+  family: 空间关系、连接与组合机制
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - C01
+  - E05
+  hypothesis: 几何连续变化与接触拓扑突变应分别建模。
+  intervention: 一支读取连续gap/overlap几何，另一支在明确容差下表达离散接触类型，任务头联合读取。
+  minimal_experiment: via逐步接近/偏离landing、微薄绝缘间隙、真实断连；临界附近加密。
+  controls:
+  - 平滑坐标回归
+  - 仅接触标签
+  - 双通路
+  primary_metrics:
+  - 临界附近连接错误
+  - 连续几何误差
+  - 物理响应跳变
+  promotion_or_stop_rule: 用精确几何与明确接触模型判标签；连通改变后重建导体及端口映射，矩阵差分先验证语义一致。
+  risks:
+  - 几何容差决定标签
+  - 不同接触物理并非同一阶跃模型
+  - 已短接部分不能仍被设为独立电压导体
+  references:
+  - R03
+  - R04
+- id: C08
+  title: 保持拓扑incidence的可学习度量算子
+  family: 空间关系、连接与组合机制
+  priority: P2
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: H
+  dependencies:
+  - A03
+  - F04
+  hypothesis: 固定incidence并学习局部度量，可在一定方程下兼顾结构约束与迁移。
+  intervention: 借DDEC设计保留离散拓扑恒等式的模块，学习材料/几何相关局部项，而非学习任意软拓扑。
+  minimal_experiment: 从小型线性传导问题开始，比较守恒残差、局部误差与另一个任务迁移。
+  controls:
+  - 普通MPNN
+  - 惩罚式物理loss
+  - 结构约束算子
+  primary_metrics:
+  - 守恒/稳定性
+  - 场误差
+  - 迁移与成本
+  promotion_or_stop_rule: 先证明满足所用理论前提；若仅单方程有效，作为专用adapter。
+  risks:
+  - 论文保证不自动适用于改造模型
+  - 材料正定/边界处理错误
+  references:
+  - R29
+  - R30
+- id: D01
+  title: 原始几何级 B-rep MAE 强基线
+  family: 自监督与受控变化学习
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A01
+  - I08
+  hypothesis: 无物理标签的完整局部重建可以改善样本效率。
+  intervention: 按原始面/边几何进行mask，保留既有BRepMAE及层次MAE的可复现对照。
+  minimal_experiment: 同骨干无预训、属性mask、面块mask；锁定预训练样本与步数。
+  controls:
+  - scratch
+  - 随机冻结
+  - 属性重建
+  - 几何重建
+  primary_metrics:
+  - 冻结probe
+  - 低标签迁移
+  - 近界面细节
+  promotion_or_stop_rule: 重建loss不是晋级指标；至少改善独立验证任务且无明显细节丢失。
+  risks:
+  - 邻接/中心/bbox泄漏被mask几何
+  - 固定layer模板答案
+  references:
+  - R10
+  - R11
+  - R31
+- id: D02
+  title: BRepJEPA 与精细几何保持对照
+  family: 自监督与受控变化学习
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A01
+  - I08
+  hypothesis: latent预测与多层教师可学习上下文，但需要验证nm级信息是否保留。
+  intervention: 先建立忠实JEPA类基线，再比较末层/多层目标以及小权重局部数值辅助。
+  minimal_experiment: 同样图、mask与预算，测薄层、间隙、接触编辑及多任务冻结读取。
+  controls:
+  - MAE
+  - JEPA末层
+  - JEPA多层
+  - 多层+细节辅助
+  primary_metrics:
+  - 微编辑读出
+  - 冻结迁移
+  - 训练稳定性
+  promotion_or_stop_rule: 将已发表多层目标视为基线；新增收益必须来自明确的IC改造。
+  risks:
+  - 教师与学生同捷径
+  - 潜空间塌缩或忽略微小结构
+  references:
+  - R12
+  - R17
+- id: D03
+  title: 双侧材料界面联合遮挡
+  family: 自监督与受控变化学习
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A02
+  - D01
+  hypothesis: 同时遮挡接口两侧及冗余信息，可促使模型使用更广的材料结构上下文。
+  intervention: 以界面连通片为mask单元，按信息依赖同步移除重复坐标/属性，保留明确任务定义。
+  minimal_experiment: 和相同mask比例随机面、单侧材料mask比较；留出材料与界面组合。
+  controls:
+  - 随机属性mask
+  - 单侧mask
+  - 双侧连通mask
+  primary_metrics:
+  - 未见界面组合
+  - 少标签迁移
+  - 目标可辨识性
+  promotion_or_stop_rule: 若多个合法补全等可能，改分布目标而非强行唯一答案；固定z能猜完则重新采样。
+  risks:
+  - 遮挡后仍留答案边
+  - 过难无信息重建学均值
+  references:
+  - R12
+  - R27
+- id: D04
+  title: 跨层接触与局部拓扑掩蔽
+  family: 自监督与受控变化学习
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - C01
+  - D01
+  hypothesis: 恢复缺失接触关系能增强跨层组合，但必须避免完整连通标签泄漏。
+  intervention: 按局部contact子结构mask几何和相关边，预测端点关联或局部拓扑。
+  minimal_experiment: 训练短接触片段，测试新层序/链长；G0/G1信息边界分开报告。
+  controls:
+  - CAD面邻接MTM
+  - 几何mask
+  - 接触关系mask
+  primary_metrics:
+  - 局部拓扑准确率
+  - 跨层组合
+  - 任务迁移
+  promotion_or_stop_rule: 去除答案旁路后仍有效才晋级；只读取现有路径不算新增推理能力。
+  risks:
+  - mask切断所有上下文导致多解
+  - 连接规则不完整
+  references:
+  - R13
+  - R03
+- id: D05
+  title: 点、界面与关系查询联合预训练
+  family: 自监督与受控变化学习
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A01
+  - F01
+  hypothesis: 统一query读取可促使局部memory适应多种输出粒度。
+  intervention: 在同一编码器上训练材料占据、局部边界、关系与子结构查询，保持轻量读出。
+  minimal_experiment: 与单一全局重建、单query任务及多头但独立encoder比较。
+  controls:
+  - global reconstruction
+  - 单query
+  - 共享多query
+  primary_metrics:
+  - 未见query位置
+  - 新任务小头适配
+  - 下游标签效率
+  promotion_or_stop_rule: 测试至少一种未直接训练的读取任务；大head才有效时回查memory。
+  risks:
+  - query携带真实答案
+  - 任务数增加但总监督量不匹配
+  references:
+  - R24
+  - R31
+- id: D06
+  title: 几何与材料变化的对应学习
+  family: 自监督与受控变化学习
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A02
+  - B01
+  hypothesis: 显式区分不变区域和受影响区域，有助于材料/结构因素的可控读取。
+  intervention: 父子场景提供局部对应；仅未变的内禀几何分支保持一致，上下文/物理状态允许远程变化。
+  minimal_experiment: 分别修改厚度、gap、材料系数、界面位置和接触；物理标签重算，连通改变时重建分量及端口映射。
+  controls:
+  - 普通增强
+  - 只有全局差值
+  - 局部对应+变化目标
+  primary_metrics:
+  - 变化定位
+  - 编辑方向
+  - 未见组合迁移
+  promotion_or_stop_rule: 多任务收益与局部可读性同时验证；不从embedding可视化断言因果识别。
+  risks:
+  - 新生/删除实体对应有误
+  - 沿用旧物理标签
+  - 导体合并分裂后按旧矩阵索引作差
+  references:
+  - R31
+  - R27
+- id: D07
+  title: 几何等价、离散方式不同的一致性学习
+  family: 自监督与受控变化学习
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A01
+  - E02
+  hypothesis: 在相同物理查询处对齐，可减少面分割和采样密度捷径。
+  intervention: 同实体的不同网格/分面以共同XYZ或几何锚点监督，而非按文件节点序号对齐。
+  minimal_experiment: 训练部分划分方式，测试未见导出/细分策略，同时保留真实几何编辑负例。
+  controls:
+  - 无一致性
+  - 实例全局一致性
+  - 局部query一致性
+  primary_metrics:
+  - 重表达漂移
+  - 真实编辑辨识
+  - 跨离散迁移
+  promotion_or_stop_rule: 稳定性改善不能以消除真实差异为代价；两类指标都满足才保留。
+  risks:
+  - 真实材料/角色边界被当冗余
+  - 仅比较latent范数不可靠
+  references:
+  - R09
+  - R24
+- id: D08
+  title: 多解遮挡的分布或潜变量目标
+  family: 自监督与受控变化学习
+  priority: P2
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - D03
+  hypothesis: 当可见上下文不能确定唯一三维结构时，均值重建会损害细节与拓扑。
+  intervention: 比较确定性重建、多候选/分布预测和JEPA目标，并校验合法局部补全。
+  minimal_experiment: 人为构造相同可见部分、多个合法厚度/接触补全；不包含未来答案元数据。
+  controls:
+  - MSE单点
+  - 分布目标
+  - latent预测
+  primary_metrics:
+  - 合法补全覆盖
+  - 校准
+  - 冻结表示迁移
+  promotion_or_stop_rule: latent预测也可能给条件均值；分布覆盖用于显式分布模型，JEPA主要以表示迁移判定。
+  risks:
+  - 候选数带来不公平成功率
+  - 把不可辨识当训练失败
+  references:
+  - R12
+  - R14
+- id: E01
+  title: 单位、ID与几何解析的前置审计
+  family: 表示等价、物理尺度与组合泛化
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: L
+  dependencies: []
+  hypothesis: 若预处理破坏物理等价或细节，任何模型比较都缺乏解释力。
+  intervention: 固定可手查样例，审计DBU、z、变换、孔洞、裁剪和全部引用映射。
+  minimal_experiment: nm/μm重编码、文件顺序/环起点/port编号置换；直接对照精确几何和任务标签。
+  controls:
+  - 原文件
+  - 等价重写
+  - 真实几何变化反例
+  primary_metrics:
+  - 几何往返
+  - 接触一致性
+  - PCP^T输出对应
+  promotion_or_stop_rule: 存在未解释碰撞或单位错误时停止大规模训练，先修数据链。
+  risks:
+  - 仅坐标hash相同不代表材料/边界相同
+  - 器件角色映射遗漏
+  references:
+  - R01
+  - R02
+  - R03
+- id: E02
+  title: 语义允许的几何规范化
+  family: 表示等价、物理尺度与组合泛化
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - E01
+  hypothesis: 移除无意义分面可提升跨工具稳定性，但真实语义界面必须保留。
+  intervention: 比较合并共面/同质区域、规范实体图与不规范化输入，保留来源映射。
+  minimal_experiment: GDS fracture、面切分和布尔顺序变化；另含材料/端子边界的反例。
+  controls:
+  - 原始文件图
+  - 数据增强
+  - 规范几何图
+  primary_metrics:
+  - 等价重表达稳定
+  - 语义边界保留
+  - 预处理耗时
+  promotion_or_stop_rule: 若稳定性来自删除任务相关信息则否决；同输入比较规范化成本和性能。
+  risks:
+  - CAD全旋转/缩放规范化不适合固定工艺轴
+  - 几何核容差
+  references:
+  - R09
+  - R04
+- id: E03
+  title: 界面方向交换的等变约束
+  family: 表示等价、物理尺度与组合泛化
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: L
+  dependencies:
+  - A02
+  hypothesis: 界面左右侧的记录约定不应影响同一物理问题的结果。
+  intervention: 设计两侧交换与法向取反下的通道变换，或用数据一致性监督。
+  minimal_experiment: 随机反转部分界面定向，保持材料空间不变；逐类验证标量、向量和有符号通量。
+  controls:
+  - 普通拼接
+  - 方向增强
+  - 结构等变模块
+  primary_metrics:
+  - 标量一致性
+  - 侧通道置换
+  - 世界坐标向量一致性
+  - 法向分量变换误差
+  promotion_or_stop_rule: 所有任务变换约定正确后才加损失；不要求全部latent数值相等。
+  risks:
+  - 只反法向不换左右材料
+  - 实际材料交换误标为正例
+  references:
+  - R27
+  - R29
+- id: E04
+  title: 工艺轴与合法坐标变换条件化
+  family: 表示等价、物理尺度与组合泛化
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - E01
+  - B03
+  hypothesis: 显式工艺轴可以兼顾坐标变换一致性和固定工艺方向的物理意义。
+  intervention: 相对位移+有向工艺轴+层序/平面优选方向；材料张量/BC同步变换。
+  minimal_experiment: 整体坐标变换作等价对，只旋转导体的物理变化作反例，规则任务单独处理。
+  controls:
+  - 无方向信息
+  - 任意SO(3)增强
+  - 条件化合法变换
+  primary_metrics:
+  - 正确等变误差
+  - 方向相关任务
+  - 跨frame迁移
+  promotion_or_stop_rule: 如果改变真实工艺问题却强行不变，应撤销该训练目标。
+  risks:
+  - 优选方向或散热边界未同步
+  - 标量/向量输出混用
+  references:
+  - R01
+  - R41
+- id: E05
+  title: 连续三维数值前端与精度分工
+  family: 表示等价、物理尺度与组合泛化
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: L
+  dependencies:
+  - E01
+  hypothesis: 物理尺度和局部差分在前端准确保留，能减少薄结构输入碰撞。
+  intervention: 整数/高精度局部差分→FP32数值编码→混合精度主干；比较Fourier、分段/非周期基函数。
+  minimal_experiment: 围绕关键gap/厚度构造小编辑，逐层记录数值与特征可辨性。
+  controls:
+  - 原始数值MLP
+  - 全低精度
+  - 局部差分+连续编码
+  primary_metrics:
+  - 输入碰撞率
+  - 小编辑MAE
+  - 训练成本
+  promotion_or_stop_rule: 先解决数值错误再计模型收益；更高频率只有独立验证收益才保留。
+  risks:
+  - 高频混叠
+  - 每实体归一化抹去物理尺寸
+  references:
+  - R51
+  - R52
+- id: E06
+  title: 同投影不同三维的困难对学习
+  family: 表示等价、物理尺度与组合泛化
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A01
+  - I02
+  hypothesis: 针对俯视不可辨的结构对，可迫使模型使用垂直和材料信息。
+  intervention: 加入相同XY投影但z/厚度/终止层/介质不同的难负例与精确关系任务。
+  minimal_experiment: 匹配对象数量和layer-ID可猜信息；对照2D、带stack元数据2.5D与完整3D。
+  controls:
+  - 普通随机样本
+  - 投影难例
+  - 同总样本量重采样
+  primary_metrics:
+  - 3D困难对
+  - 普通真实集
+  - 物理迁移
+  promotion_or_stop_rule: 困难对变好但真实迁移无益时只作为诊断，不独占训练预算。
+  risks:
+  - 把层号变化当足够三维理解
+  - 样本分布过于人工
+  references:
+  - R18
+  - R31
+- id: E07
+  title: 局部原语到未见三维组合的课程
+  family: 表示等价、物理尺度与组合泛化
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - C03
+  - C04
+  hypothesis: 训练覆盖原语但留出组合，可检验共享关系运算而非模板记忆。
+  intervention: 从接触、桥、屏蔽、材料夹层组成结构语法，逐步增加组合复杂度。
+  minimal_experiment: 留出motif组合；各单一形状/材料/距离档在训练出现；加入非课程混合控制。
+  controls:
+  - 随机模板split
+  - 严格组合split
+  - 混合训练
+  - 课程训练
+  primary_metrics:
+  - motif留出
+  - 未见链/分支
+  - 真实局部场景迁移
+  promotion_or_stop_rule: 语法规则和所有划分先冻结；测试组合不用于决定课程顺序。
+  risks:
+  - 训练/测试模板隐含不同数量分布
+  - 标签可由统计量识别
+  references:
+  - R30
+  - R09
+- id: E08
+  title: 数量、密度、跨度的受约束控制实验
+  family: 表示等价、物理尺度与组合泛化
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: M
+  dependencies:
+  - E07
+  hypothesis: 数量、密度与域体积有确定关系，需要明确哪些量固定、哪些必然联动。
+  intervention: 建立固定域增N、固定密度扩域增N、固定N改变域等协议；层数另做受控变化。
+  minimal_experiment: 各协议报告联动量，并以分层/匹配分析区分作用；核token截断与邻域覆盖。
+  controls:
+  - 只增加数量
+  - 固定密度增跨度
+  - 固定跨度增密度
+  primary_metrics:
+  - 单关系误差
+  - 整组成功
+  - 覆盖/截断率
+  promotion_or_stop_rule: 先解释覆盖和实测错误相关性；独立同成功率时才有p^m参考，再做公平预算比较。
+  risks:
+  - 把密度=N/体积的关联量当独立因素
+  - 实体数与标签泄漏相关
+  references:
+  - R19
+  - R30
+- id: F01
+  title: 持久局部memory与多类型query接口
+  family: 查询接口与跨物理任务迁移
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A01
+  hypothesis: 保留可定位局部状态比单个全局向量更适合细节和不同输出粒度。
+  intervention: 共享encoder输出点/面/对象/关系memory，使用容量受控的query头。
+  minimal_experiment: 同一主干比较全局池化、少量slots与局部memory，统一任务头总预算。
+  controls:
+  - global vector
+  - 固定slots
+  - local memory
+  - query-only
+  primary_metrics:
+  - 局部与全局任务
+  - 冻结标签效率
+  - 读出成本
+  promotion_or_stop_rule: 大decoder才能补回细节时，不算encoder本身成功；优先保留可迁移的局部接口。
+  risks:
+  - raw geometry旁路泄漏probe
+  - slots容量与参数混杂
+  references:
+  - R24
+  - R23
+- id: F02
+  title: 同一位置的材料侧别与多粒度读取
+  family: 查询接口与跨物理任务迁移
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - A02
+  - F01
+  hypothesis: 界面处的读取应明确侧别，不能把可能不连续的两侧量平均。
+  intervention: query含任务允许的区域侧或法向方向，分离point/face/volume读取并保持对应。
+  minimal_experiment: 查询界面两侧趋近点和内部点，对比只给XYZ与显式界面侧别。
+  controls:
+  - XYZ-only
+  - 左右共享头
+  - 侧条件头
+  primary_metrics:
+  - 两侧场误差
+  - 接口跳跃误差
+  - 网格外查询
+  promotion_or_stop_rule: 只在需要侧别的任务中启用；清楚定义边界点的真值约定。
+  risks:
+  - 给出真实材料标签的probe与未知材料预测任务混淆
+  - 随意平滑跳变
+  references:
+  - R27
+  - R28
+- id: F03
+  title: 几何材料memory与激励/边界分离
+  family: 查询接口与跨物理任务迁移
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - F01
+  - B01
+  hypothesis: 固定结构的多查询可共享编码，而不同条件应由响应模块处理。
+  intervention: 几何材料encoder与多输入条件头分离；缓存不依赖当前激励的部分。
+  minimal_experiment: 同结构多电压/热源/初温/BC，测试新组合并测摊销成本。
+  controls:
+  - 每条件全重编码
+  - 全条件混入encoder
+  - 共享memory条件头
+  primary_metrics:
+  - 条件泛化
+  - 多query总耗时
+  - 响应误差
+  promotion_or_stop_rule: 静电完整C与激励相关电荷/约化响应分别定义；物性变化时更新对应分支。
+  risks:
+  - 缓存旧材料系数
+  - 同几何不同条件配错标签
+  references:
+  - R24
+  - R26
+  - R27
+- id: F04
+  title: 几何预训练到三维电容矩阵迁移
+  family: 查询接口与跨物理任务迁移
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: H
+  dependencies:
+  - A02
+  - D01
+  - I05
+  hypothesis: 几何/材料预训练有机会减少3D电容任务的标签需求。
+  intervention: 同checkpoint冻结、adapter、全微调，使用有明确参考导体的矩阵头。
+  minimal_experiment: 先审计CapBench三维原始几何/标签；独立母设计切分，补受控3D求解；比scratch与geometry-only预训。
+  controls:
+  - scratch
+  - 随机冻结
+  - MAE/JEPA预训
+  - 界面预训
+  - CapBench同信息CNN/PCT/GNN
+  primary_metrics:
+  - self/coupling误差
+  - 最差pair
+  - 小值稳健相对误差
+  promotion_or_stop_rule: 至少在少标签区间和一个结构OOD上改善；同任务标签预训另列多任务设定。
+  risks:
+  - 2D截面标签冒充3D
+  - ground/floating约定不一致
+  references:
+  - R03
+  - R31
+  - R38
+  - R39
+  - R40
+- id: F05
+  title: 同一预训练权重到瞬态热场迁移
+  family: 查询接口与跨物理任务迁移
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: H
+  dependencies:
+  - A02
+  - D01
+  - I05
+  hypothesis: 共享几何与材料表示可能服务另一种带时空输出的任务。
+  intervention: 独立热query头读取时间、热源、初值、BC、k与rho*cp；先使用可信受控材料。
+  minimal_experiment: 从与F04同一几何预训练checkpoint出发，冻结/adapter/FT，固定热标签预算。
+  controls:
+  - scratch
+  - 材料统计
+  - 几何预训
+  - 仅电学特化预训
+  primary_metrics:
+  - 温升场误差
+  - 峰值/时间误差
+  - 能量平衡
+  promotion_or_stop_rule: 明确紧凑模型与细网格FEM标签等级；无可靠热参数时不冠以真实PDK真值。
+  risks:
+  - 室温基线掩盖温升误差
+  - 热源/边界未输入
+  references:
+  - R41
+  - R42
+  - R31
+- id: F06
+  title: 留一物理任务族的迁移
+  family: 查询接口与跨物理任务迁移
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: H
+  dependencies:
+  - F04
+  - F05
+  hypothesis: 真正未用过的任务族迁移，比同一多任务训练集的多输出更能证明复用。
+  intervention: geometry→cap/heat分别适配，另做cap辅助预训→heat和反向，严格锁定标签使用。
+  minimal_experiment: 每个预训练臂内共享同一checkpoint：theta_geom分别适配cap/heat；theta_cap与theta_heat是另外两臂。
+  controls:
+  - geometry-only
+  - 单物理预训
+  - 两物理联合
+  - 各自scratch
+  primary_metrics:
+  - 留一族少标签曲线
+  - 最差任务
+  - 负迁移
+  promotion_or_stop_rule: 只支持电学与热两类时按此表述；不外推任意多物理foundation。
+  risks:
+  - 预训练用过测试族标签
+  - 静态热与静电相似PDE夸大跨度
+  references:
+  - R31
+  - R32
+- id: F07
+  title: 局部物理场辅助塑造几何memory
+  family: 查询接口与跨物理任务迁移
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: H
+  dependencies:
+  - F04
+  - I05
+  hypothesis: 局部响应监督可能比单个全局物理标量更贴近可迁移结构。
+  intervention: 加入少量电位/通量或热场教师，保留几何预训练目标，按任务核定接口条件。
+  minimal_experiment: 同标注CPU预算下比较全局量、局部场、几何-only；留出一个未训任务。
+  controls:
+  - 全局标量教师
+  - 局部场教师
+  - 无物理教师
+  primary_metrics:
+  - 细结构probe
+  - 未见任务迁移
+  - 标注效率
+  promotion_or_stop_rule: 若只能提升教师任务而损害几何则定位专用模型；不继续堆物理loss。
+  risks:
+  - 监督密度和总标签成本不匹配
+  - 求解器网格误差被学习
+  references:
+  - R23
+  - R27
+  - R31
+- id: F08
+  title: 物理结构化输出头的归因消融
+  family: 查询接口与跨物理任务迁移
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - F04
+  hypothesis: 物理头可保证部分结构性质，但准确率增益需与encoder增益分开。
+  intervention: 以非负coupling/ground参数构造Maxwell C，或任务适用的正定/被动结构头。
+  minimal_experiment: 旧/新encoder × 普通/结构化head的2×2消融，使用相同定义和任务标签。
+  controls:
+  - 无约束矩阵
+  - 后处理投影
+  - 结构化参数头
+  primary_metrics:
+  - 数值误差
+  - 对称/符号/PSD
+  - 最差pair
+  promotion_or_stop_rule: 结构违例减少单独报告；结构正确不等于数值正确，更不能单独归为通用表征。
+  risks:
+  - 正coupling表与Maxwell负非对角元混用
+  - 参考地行和不一致
+  references:
+  - R39
+  - R47
+  - R29
+- id: G01
+  title: 薄层、接触和窄缝的采样保护
+  family: 细结构保护与可扩展计算
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: L
+  dependencies:
+  - A01
+  hypothesis: 纯面积/体积均匀采样会忽视低占比但决定功能的结构。
+  intervention: 边角、contact、薄介质和最小间隙分层保留最低配额，再分配剩余采样。
+  minimal_experiment: 固定总token，比较均匀、最远点和结构分层采样；所有方法可访问同样几何。
+  controls:
+  - 随机/均匀
+  - FPS
+  - 结构保护
+  primary_metrics:
+  - 关键结构保留率
+  - 连接错误
+  - 最差局部误差
+  promotion_or_stop_rule: 分层采样成本计入；主张适用于点/patch模型，不宣称点集因此严格无损。
+  risks:
+  - 采样器使用任务标签
+  - 过度聚焦关键点损害整体上下文
+  references:
+  - R15
+  - R16
+  - R21
+- id: G02
+  title: 面积/体积测度与采样密度校正
+  family: 细结构保护与可扩展计算
+  priority: P1
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A03
+  hypothesis: 相同物理区域不应因被切成更多点或面而获得不合理权重。
+  intervention: 对积分型聚合使用面积/体积或密度校正，并为计数/连接任务保留适当非积分通道。
+  minimal_experiment: 几何相同但局部网格加密，对比sum/mean/测度校正。
+  controls:
+  - 等权sum
+  - mean
+  - 物理测度
+  - 混合通道
+  primary_metrics:
+  - 跨采样稳定
+  - 场任务误差
+  - 小结构召回
+  promotion_or_stop_rule: 不要求所有消息都按面积；小contact若被压没，使用独立拓扑通路。
+  risks:
+  - 量纲不一致
+  - 面积小不等于功能不重要
+  references:
+  - R23
+  - R29
+- id: G03
+  title: 细—粗—细层次与受保护回传
+  family: 细结构保护与可扩展计算
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - C02
+  - F01
+  hypothesis: 粗上下文应回到持续保存的局部特征，避免不可逆早池化。
+  intervention: 局部编码→区域/stack粗交互→局部更新，保留skip和归属索引。
+  minimal_experiment: 固定连接范围和信息覆盖，按同token/时间比较单尺度、单向汇总、细粗细；远场连接策略另由C06检验。
+  controls:
+  - 单尺度
+  - 早池化
+  - 层次但无回传
+  - 细粗细
+  primary_metrics:
+  - 局部精度
+  - 全局任务
+  - 复杂度增长
+  promotion_or_stop_rule: 必须改善精度-成本曲线；更大输入范围的收益和层次机制分别消融。
+  risks:
+  - 粗化合并不同材料/端口
+  - 只增加计算却无结构收益
+  references:
+  - R11
+  - R23
+  - R24
+- id: G04
+  title: 稀疏三维网络的介质桥接
+  family: 细结构保护与可扩展计算
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - C01
+  hypothesis: 仅在金属激活的局部稀疏网络可能缺少跨间隙的消息路径。
+  intervention: 保留界面/关键介质单元，或增加带物理距离的跨空隙消息，比较已有粗全局通路。
+  minimal_experiment: 两导体距离改变且中间无激活体素；加第三体和不同介质；预算匹配。
+  controls:
+  - metal-only sparse CNN
+  - 全材料网格
+  - 稀疏桥接
+  - 粗全局token
+  primary_metrics:
+  - 跨gap响应
+  - 材料空间敏感性
+  - 稀疏度/内存
+  promotion_or_stop_rule: 先验证原模型确实缺路径；已有全局交互不能被描述为完全无法传播。
+  risks:
+  - 介质全填充丧失稀疏
+  - 桥接边直接带答案
+  references:
+  - R38
+  - R23
+- id: G05
+  title: 序列化/八叉树索引与精确坐标双保留
+  family: 细结构保护与可扩展计算
+  priority: P1
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - E05
+  - G01
+  hypothesis: 高效索引可用于邻域组织，精确物理坐标仍应供特征学习。
+  intervention: PTv3/OctFormer类骨干保留量化索引之外的原始局部坐标、材料与结构锚点。
+  minimal_experiment: 固定预算扫描索引网格尺度，包含跨bin但物理接近/同bin但几何不同样本。
+  controls:
+  - 索引坐标-only
+  - 精确坐标旁路
+  - 结构锚点联合
+  primary_metrics:
+  - 量化碰撞
+  - 细节/迁移
+  - 吞吐
+  promotion_or_stop_rule: 区分索引量化与输入量化；旁路probe限制按协议执行。
+  risks:
+  - 索引排序成为序列捷径
+  - 复杂邻域覆盖不足
+  references:
+  - R16
+  - R21
+- id: G06
+  title: 层次实例复用与环境条件化
+  family: 细结构保护与可扩展计算
+  priority: P2
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - G03
+  hypothesis: 重复单元的固有几何编码可以复用，但周围材料和邻居作用仍需更新。
+  intervention: 缓存instance内局部表示，实例变换与外部上下文通过关系层注入。
+  minimal_experiment: 同单元放在不同邻域/stack位置，比较完全重编码、盲缓存和上下文缓存。
+  controls:
+  - 全量重算
+  - 仅cell缓存
+  - 缓存+环境交互
+  primary_metrics:
+  - 复用加速
+  - 环境响应误差
+  - 层次规模泛化
+  promotion_or_stop_rule: 只有全量结果在约定误差内且摊销成本下降才采用。
+  risks:
+  - 最终embedding被错误视为与环境无关
+  - 实例展开导致重复泄漏
+  references:
+  - R02
+  - R24
+- id: G07
+  title: 局部编辑后的增量特征更新
+  family: 细结构保护与可扩展计算
+  priority: P2
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - G03
+  - D06
+  hypothesis: 局部几何变化可能只需局部重算加有限全局传播，适合重复查询场景。
+  intervention: 跟踪编辑影响实体/邻接/材料域，更新相关memory并传播到全局；与全重算校验。
+  minimal_experiment: 移动via、改介质边界、增加导体等不同编辑，逐级扩大更新范围。
+  controls:
+  - 全重算
+  - 只更改节点
+  - 局部+全局传播
+  primary_metrics:
+  - 与全重算差异
+  - 摊销速度
+  - 不同编辑类型
+  promotion_or_stop_rule: 缓存边界和参数变更覆盖清楚后才使用；误差不受控则回退全重算。
+  risks:
+  - 远场影响遗漏
+  - topology birth/death映射错误
+  references:
+  - R24
+  - R03
+- id: G08
+  title: 按不确定度或响应误差自适应细化
+  family: 细结构保护与可扩展计算
+  priority: P2
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: H
+  dependencies:
+  - A06
+  - I05
+  hypothesis: 同样预算可优先分配给模型难以表达的边界与材料结构。
+  intervention: 训练池上学习patch/query细化决策，使用局部误差或模型分歧，保留完整源几何。
+  minimal_experiment: 等预处理/推理预算比较固定密度、几何启发式与学习细化。
+  controls:
+  - 均匀
+  - 按曲率/间距规则
+  - 不确定度细化
+  primary_metrics:
+  - 最差结构误差
+  - 预算曲线
+  - 选择校准
+  promotion_or_stop_rule: 不能查看测试标签选择细化；增益需包括决策开销后仍存在。
+  risks:
+  - 置信度不可靠
+  - 极小结构初始完全未被发现
+  references:
+  - R21
+  - R25
+- id: H01
+  title: 已有二维编码器的局部几何蒸馏
+  family: 二维迁移、外部模态与适配
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A01
+  - F01
+  hypothesis: 二维轮廓能力可帮助三维局部形状初始化，而不会自动提供未见z信息。
+  intervention: 用已训练二维encoder对齐可见轮廓/表面对应，仅训练侧使用教师。
+  minimal_experiment: 无教师、自然图像教师、已有二维布局教师，固定3D输入与学生预算。
+  controls:
+  - 无蒸馏
+  - 全局蒸馏
+  - 局部对应蒸馏
+  primary_metrics:
+  - 形状probe
+  - 同投影异3D
+  - 少标签迁移
+  promotion_or_stop_rule: 二维共有能力改善且三维私有信息不退化才保留。
+  risks:
+  - 教师训练包含测试母图
+  - 二维投影歧义导致错误正对
+  references:
+  - R18
+  - R34
+  - R35
+- id: H02
+  title: 共有几何与三维私有通道
+  family: 二维迁移、外部模态与适配
+  priority: P0
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - H01
+  - E06
+  hypothesis: 限制跨模态一致性范围可避免抹去厚度、材料和接触差异。
+  intervention: 二维仅对齐共有子空间，私有通道用3D query和差异监督；比较软约束强度。
+  minimal_experiment: 同二维投影不同z/材料的配对，测全embedding对齐与分路对齐。
+  controls:
+  - 全部强对齐
+  - 局部共有对齐
+  - 无蒸馏
+  primary_metrics:
+  - 3D差异可读
+  - 二维形状保留
+  - 真实迁移
+  promotion_or_stop_rule: 分路本身并不保证解耦，必须用干预读出证明。
+  risks:
+  - 共有/私有容量不匹配
+  - 只靠私有头重新学习全部任务
+  references:
+  - R18
+  - R20
+- id: H03
+  title: 多切面教师与三维一致性读取
+  family: 二维迁移、外部模态与适配
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - H02
+  hypothesis: 不同方向切面可提供局部轮廓监督，但不能唯一替代完整体结构。
+  intervention: 对训练场景取真实三维截面，建立2D边界到3D位置的对应，结合跨切面一致性。
+  minimal_experiment: 顶视-only、固定三视、随机截面；测试未观察截面及隐藏薄结构。
+  controls:
+  - 单视图
+  - 三视图
+  - 随机切面
+  - 纯3D
+  primary_metrics:
+  - 切面外查询
+  - 薄结构
+  - 三维任务迁移
+  promotion_or_stop_rule: 教师只作辅助；若数据只由固定切面确定，需增加歧义结构检验。
+  risks:
+  - 多视图不保证可逆
+  - 截面选取使用目标标签
+  references:
+  - R18
+  - R23
+- id: H04
+  title: CAD／点云预训练权重的公平初始化
+  family: 二维迁移、外部模态与适配
+  priority: P0
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A01
+  - G01
+  hypothesis: 跨域预训练可能提供局部几何先验，也可能被自然语义和尺度偏置限制。
+  intervention: 在相同目标骨干上比较随机、CAD预训、点云预训和IC自预训初始化。
+  minimal_experiment: 锁定下游头与预算，明确只比较能兼容的参数部分，分开外部数据成本。
+  controls:
+  - scratch
+  - 随机冻结
+  - 官方权重
+  - IC自预训
+  primary_metrics:
+  - 冻结/FT曲线
+  - 细节读出
+  - 标签/算力效率
+  promotion_or_stop_rule: 只有适配后实证收益才纳入主线；代码不可用时登记blocked不伪称复现。
+  risks:
+  - 不同backbone混淆初始化收益
+  - 照搬尺度/旋转增强
+  references:
+  - R12
+  - R15
+  - R16
+  - R17
+  - R19
+  - R20
+- id: H05
+  title: 可选网表与端子语义对齐
+  family: 二维迁移、外部模态与适配
+  priority: P1
+  status: proposed_not_run
+  kind: 迁移
+  relative_cost: M
+  dependencies:
+  - A02
+  - B05
+  hypothesis: 对需要电路角色的任务，局部端子对齐优于把整张网表全局拼接。
+  intervention: 保持G0/G1三维encoder可独立使用，G2任务通过端子查询引入网表结构。
+  minimal_experiment: 有/无外部网表下分别测试几何与角色相关任务，保持信息等级明确。
+  controls:
+  - geometry-only
+  - 全局concat
+  - 端子局部对齐
+  primary_metrics:
+  - 角色相关任务
+  - 几何任务保持
+  - G2额外输入收益
+  promotion_or_stop_rule: 不把多给网表的信息收益归为三维encoder本身；不将课题收缩为PPA。
+  risks:
+  - 网表ID记忆
+  - 输入目标连通答案
+  references:
+  - R33
+  - R36
+- id: H06
+  title: 冻结、小adapter与全微调的共同起点
+  family: 二维迁移、外部模态与适配
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: M
+  dependencies:
+  - D01
+  - F01
+  hypothesis: 统一起点可区分可直接读取、可轻量适配与需重新训练的表征。
+  intervention: 同一个checkpoint为每任务初始化，分别限制训练参数，并测试几何遗忘。
+  minimal_experiment: 使用嵌套标签子集和固定任务头容量，附同backbone scratch与随机冻结。
+  controls:
+  - frozen linear/浅头
+  - adapter
+  - full FT
+  - scratch
+  primary_metrics:
+  - 标签效率
+  - 适配参数/时间
+  - 几何probe变化
+  promotion_or_stop_rule: 只有全FT有效时准确表述为初始化收益；冻结跨任务证据单独报告。
+  risks:
+  - 各任务挑不同最佳预训练checkpoint
+  - adapter大小不一致
+  references:
+  - R12
+  - R17
+  - R31
+- id: H07
+  title: 共享核心与工艺／材料适配器
+  family: 二维迁移、外部模态与适配
+  priority: P1
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - B04
+  - H06
+  hypothesis: 共享几何关系与小条件模块可能比每PDK独立模型更有效地迁移。
+  intervention: 固定共享主干，条件化少量参数；对比全共享、独立模型和工艺adapter。
+  minimal_experiment: 多工艺训练与留一stack适配，参数/总训练预算及独立来源数匹配。
+  controls:
+  - 全共享
+  - 每PDK独立
+  - 数值条件
+  - 小adapter
+  primary_metrics:
+  - 新stack少样本
+  - 最差工艺
+  - 参数/成本
+  promotion_or_stop_rule: 若adapter主要记住PDK名而属性改变无响应，则回到B01诊断。
+  risks:
+  - 训练域数量太少
+  - 测试工艺参数范围完全不支持
+  references:
+  - R19
+  - R26
+  - R31
+- id: H08
+  title: 二维能力保留与维度缺失接口
+  family: 二维迁移、外部模态与适配
+  priority: P2
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - H02
+  - H06
+  hypothesis: 统一编码器可以对部分已知维度工作，但必须明确未知三维信息。
+  intervention: 二维输入使用真实二维primitive和unknown-z标记，三维输入使用完整实体；共享局部模块。
+  minimal_experiment: 同checkpoint分别做二维形状/关系和三维查询，比较单域预训与联合预训。
+  controls:
+  - 两个独立encoder
+  - 强行零厚度3D
+  - 显式维度缺失共享
+  primary_metrics:
+  - 二维遗忘
+  - 三维增益
+  - 缺失z校准
+  promotion_or_stop_rule: 二维任务收益不能替代3D验证；未知厚度不可被当真实0。
+  risks:
+  - 不同任务输入语义混同
+  - 共享导致负迁移
+  references:
+  - R18
+  - R19
+- id: I01
+  title: 同几何多材料／同材料多几何数据轴
+  family: 数据辨识力、可信评估与研究诊断
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: M
+  dependencies:
+  - E01
+  hypothesis: 打破层号、材料和几何的固定相关性，才能识别模型是否使用物理参数。
+  intervention: 建立受控因子化样本及对应关系，制造合法域与合成物理压力域分别标记。
+  minimal_experiment: 固定几何改ε/k，固定材料改厚度/gap；所有实际物理标签重新求解。
+  controls:
+  - 固定stack
+  - 因子化变化
+  - 相同总样本随机变化
+  primary_metrics:
+  - 条件响应
+  - 参数组合留出
+  - 真实域迁移
+  promotion_or_stop_rule: 若物理变化低于求解误差，不用于证明材料敏感性；缺参数不臆造工艺真值。
+  risks:
+  - 不可制造组合混报
+  - 父样本变体跨几何OOD划分
+  references:
+  - R03
+  - R42
+- id: I02
+  title: 相同摘要、不同三维结构的见证集
+  family: 数据辨识力、可信评估与研究诊断
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: L
+  dependencies:
+  - E01
+  hypothesis: 统计匹配的困难对能揭示模型是否使用局部结构及归属。
+  intervention: 匹配体积/面积/bbox/材料比例等明确摘要，改变孔洞、界面位置、连接或第三体关系。
+  minimal_experiment: 精确核查匹配条件与真实标签差异，同时提供统计模型和结构模型。
+  controls:
+  - 匹配摘要MLP/XGBoost
+  - typed GNN
+  - 完整结构encoder
+  primary_metrics:
+  - 困难对辨识
+  - 物理差值
+  - 普通集性能
+  promotion_or_stop_rule: 只在所匹配摘要范围内解释，不声称匹配了所有可能手工特征。
+  risks:
+  - 摘要未真正匹配
+  - 样本过于人工且无真实迁移
+  references:
+  - R09
+  - R31
+- id: I03
+  title: 重命名、换stack与真实跨PDK分级测试
+  family: 数据辨识力、可信评估与研究诊断
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: M
+  dependencies:
+  - B01
+  - B04
+  hypothesis: 三个不同难度层次必须分开，才能准确归因泛化。
+  intervention: 构建metadata alias、同模板不同物理stack、真实跨PDK来源三个测试协议。
+  minimal_experiment: 每协议都有独立训练验证组，目标PDK无标签适配与完全留出另列。
+  controls:
+  - ID-only
+  - 数值条件
+  - adapter
+  - 独立目标域scratch
+  primary_metrics:
+  - 各级泛化
+  - 标签效率
+  - 来源组区间
+  promotion_or_stop_rule: 改layer名只能支持命名不变性；真实跨PDK还需核对材料/器件/规则和输入完整性。
+  risks:
+  - PDK与设计家族完全混杂
+  - 未标明无标签测试域参与预训
+  references:
+  - R43
+  - R44
+  - R45
+  - R46
+- id: I04
+  title: 训练池中的结构／材料主动采样
+  family: 数据辨识力、可信评估与研究诊断
+  priority: P2
+  status: proposed_not_run
+  kind: 增量
+  relative_cost: M
+  dependencies:
+  - I01
+  - F04
+  hypothesis: 按局部表示和物理响应分歧挑选样本，可能比随机采样更省标签。
+  intervention: 从训练池选择界面/接触/材料组合，联合覆盖与不确定度，记录全部标注成本。
+  minimal_experiment: 固定仿真调用和CPU时预算，比随机、按参数均匀和模型分歧采样。
+  controls:
+  - 随机
+  - 空间覆盖
+  - 不确定度
+  - 覆盖+分歧
+  primary_metrics:
+  - 误差-标注成本
+  - 困难组覆盖
+  - 校准
+  promotion_or_stop_rule: 不访问封存测试；只在预登记验证上更新策略；标签失败成本也计入。
+  risks:
+  - 偏向求解器噪声大样本
+  - 模型自信盲区未被发现
+  references:
+  - R31
+  - R03
+- id: I05
+  title: 三维标签与局部差异的数值可信度
+  family: 数据辨识力、可信评估与研究诊断
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: M
+  dependencies:
+  - E01
+  hypothesis: 只有高于网格/域/时间离散误差的差异，才能作为学习敏感性的证据。
+  intervention: 对校准子集做网格、外域和时间步收敛，并保存求解配置和数值不确定区间。
+  minimal_experiment: 重点覆盖窄缝、薄层、接触附近和低耦合项；独立求解设置交叉核验。
+  controls:
+  - 粗/细网格
+  - 不同外域
+  - 不同时间步
+  primary_metrics:
+  - 标签收敛
+  - 差值信噪比
+  - 失败率/成本
+  promotion_or_stop_rule: 差异不可分辨时调整题目或提高真值精度，不能把噪声方向当训练标签。
+  risks:
+  - 同一系统偏差在两网格中都存在
+  - 数值误差与制造不确定性混为一谈
+  references:
+  - R03
+  - R05
+  - R42
+- id: I06
+  title: 跨生成器与独立母设计迁移
+  family: 数据辨识力、可信评估与研究诊断
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: M
+  dependencies:
+  - E01
+  hypothesis: 跨来源与生成机制的测试可以发现模板和工具指纹记忆。
+  intervention: 所有patch、镜像、材料和mesh变体继承parent split；另做leave-generator-out与真实来源留出。
+  minimal_experiment: 程序化场景→开源真实GDS局部窗口，或不同生成工具/库间迁移。
+  controls:
+  - 随机patch split仅作泄漏对照
+  - 严格来源split
+  - 最近邻检索基线
+  primary_metrics:
+  - 来源OOD
+  - 重复率
+  - 几何最近邻距离分桶
+  promotion_or_stop_rule: 同母图变体分离后收益消失则降级主张；报告独立来源数和patch数。
+  risks:
+  - 过度去重删掉合法共性
+  - 测试设计无标签预训练未披露
+  references:
+  - R33
+  - R37
+  - R55
+  - R56
+- id: I07
+  title: 数据、参数与计算的嵌套规模曲线
+  family: 数据辨识力、可信评估与研究诊断
+  priority: P1
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: M
+  dependencies:
+  - D01
+  - H06
+  hypothesis: 基础预训练的价值需要区分结构机制、更多数据与更多算力。
+  intervention: 嵌套数据子集、多个参数规模与训练预算，先小范围搜索再复验少数配置。
+  minimal_experiment: 同backbone同标签、同总训练成本两种对照；把几何构建和物理标注成本分列。
+  controls:
+  - 同参数
+  - 同训练FLOPs/时间
+  - 同标签
+  - 同总研究成本
+  primary_metrics:
+  - 标签/计算效率
+  - 峰值显存
+  - 最差任务
+  promotion_or_stop_rule: 不要求所有预算同时严格相等；不匹配时展示Pareto并限制结论。
+  risks:
+  - 把较长训练收益归给新机制
+  - 许多搜索挑出的偶然最好值
+  references:
+  - R19
+  - R31
+  - R32
+- id: I08
+  title: 探针旁路、头容量与任务捷径审计
+  family: 数据辨识力、可信评估与研究诊断
+  priority: P0
+  status: proposed_not_run
+  kind: 诊断
+  relative_cost: L
+  dependencies:
+  - E01
+  hypothesis: 强decoder或答案型输入可能掩盖encoder信息缺失。
+  intervention: 同时评估query-only、raw-geometry解析/浅模型、随机冻结和受限冻结probe。
+  minimal_experiment: 线性/浅MLP/局部query头逐级增容，列出每个字段与目标的依赖关系。
+  controls:
+  - query-only
+  - 随机encoder
+  - 固定小头
+  - 大头
+  - 完整系统
+  primary_metrics:
+  - 头容量曲线
+  - 去旁路性能
+  - 几何逐层可辨性
+  promotion_or_stop_rule: 只有加原坐标或大头才成功时，表述为完整系统能力，不宣称冻结表示已学会。
+  risks:
+  - 把线性失败等同无信息
+  - 几何预处理已算出答案而未报告
+  references:
+  - R17
+  - R12
+references:
+- id: R01
+  title: SKY130 PDK — Layers Reference
+  publication_status: 官方文档
+  url: https://skywater-pdk.readthedocs.io/en/main/rules/layers.html
+  verification: 官方层表
+  useful_for: 区分层、datatype、purpose及工艺语义。
+  limitation: 层表不是完整三维制造模型。
+  extra_urls: []
+- id: R02
+  title: 'GDSFactory — Build PDK: Stack'
+  publication_status: 官方文档
+  url: https://gdsfactory.com/plus/build-pdk/stack/
+  verification: 官方文档
+  useful_for: 从版图层关联厚度、高度、材料和派生层，理解stack契约。
+  limitation: 具体功能、许可与用户工艺适配需核对；不能从GDS自动补齐未知物理。
+  extra_urls: []
+- id: R03
+  title: KLayout Parasitic Extraction (KPEX) Documentation
+  publication_status: 官方文档
+  url: https://iic-jku.github.io/kpex-website/doc/doc.html
+  verification: 官方文档相关章节
+  useful_for: 工艺描述、三维实体及FasterCap等提取接口。
+  limitation: 须核实实际材料参数、基底和参考；名字叫air不保证采用真空参数。
+  extra_urls: []
+- id: R04
+  title: CGAL — Linear Cell Complex
+  publication_status: 官方文档
+  url: https://doc.cgal.org/latest/Linear_cell_complex/index.html
+  verification: 官方文档
+  useful_for: 显式表示不同维度cell及incidence。
+  limitation: 几何数据结构本身不是学习模型。
+  extra_urls: []
+- id: R05
+  title: Gmsh Reference Manual
+  publication_status: 官方文档
+  url: https://www.gmsh.info/doc/texinfo/gmsh.html
+  verification: 官方手册
+  useful_for: 实体、物理分组和共形网格。
+  limitation: 薄层可能造成网格成本很高；材料/BC标记需自建。
+  extra_urls: []
+- id: R06
+  title: 'BRepNet: A topological message passing system for solid models'
+  publication_status: CVPR 2021
+  url: https://arxiv.org/abs/2104.00706
+  verification: 论文方法
+  useful_for: 沿B-rep拓扑建立有方向的局部消息传递。
+  limitation: 原生任务不等于多材料IC结构或跨任务物理迁移。
+  extra_urls: []
+- id: R07
+  title: 'UV-Net: Learning From Boundary Representations'
+  publication_status: CVPR 2021
+  url: https://arxiv.org/abs/2006.10211
+  verification: 论文方法
+  useful_for: 参数面/曲线的局部采样与拓扑图编码。
+  limitation: UV采样仍有分辨率限制；UV坐标不是二维工艺层拆分。
+  extra_urls: []
+- id: R08
+  title: 'BRepFormer: Transformer-Based B-rep Geometric Feature Recognition'
+  publication_status: 2025 作者预印本
+  url: https://arxiv.org/html/2504.07378v1
+  verification: 全文方法
+  useful_for: B-rep上的几何特征与注意力学习参考。
+  limitation: 本报告不依据带占位信息的稿件认定正式会议信息。
+  extra_urls: []
+- id: R09
+  title: 'Learn the Solid, Not the File: Canonical Inputs for Neural Networks on CAD Boundary Representations'
+  publication_status: 2026 预印本
+  url: https://arxiv.org/html/2609.11573v1
+  verification: 全文方法
+  useful_for: 同一实体的不同文件分面与canonical输入问题。
+  limitation: 不能把真实材料、端子和工艺语义边界一起规范化掉。
+  extra_urls: []
+- id: R10
+  title: 'BRepMAE: Self-Supervised Masked BRep Autoencoders for Machining Feature Recognition'
+  publication_status: 2026 预印本
+  url: https://arxiv.org/abs/2602.22701
+  verification: 摘要与论文方法记录
+  useful_for: B-rep掩蔽自监督是必须考虑的现有基线。
+  limitation: 加工特征识别的收益不能直接外推IC；与R11不是同一篇。
+  extra_urls: []
+- id: R11
+  title: Masked BRep Autoencoder via Hierarchical Graph Transformer
+  publication_status: 2026 预印本
+  url: https://arxiv.org/html/2603.14927v2
+  verification: 全文方法
+  useful_for: 分层图Transformer上的B-rep重建预训练。
+  limitation: 须检查其输入、mask和decoder信息路径再移植。
+  extra_urls: []
+- id: R12
+  title: 'BRepJEPA: Predictive Self-Supervised Learning on Heterogeneous B-Rep Graphs'
+  publication_status: 2026 预印本
+  url: https://arxiv.org/html/2611.35067v1
+  verification: 全文方法
+  useful_for: 异构B-rep图上的latent预测自监督。
+  limitation: JEPA名称及latent目标本身已非新意；不保证材料细节和补全可辨识性。
+  extra_urls: []
+- id: R13
+  title: Masked Topology Modeling for Self-Supervised Learning on Parametric CAD
+  publication_status: 2026 预印本
+  url: https://arxiv.org/abs/2607.20642
+  verification: 摘要与方法记录
+  useful_for: 把拓扑恢复作为自监督目标。
+  limitation: CAD面邻接与IC跨实体导电/绝缘关系不同。
+  extra_urls: []
+- id: R14
+  title: 'BRepA: Graph-Based B-Rep Pretraining for Unified CAD Understanding and Generation'
+  publication_status: 2026 预印本
+  url: https://arxiv.org/abs/2611.22903
+  verification: 摘要
+  useful_for: 统一CAD理解/生成的图B-rep预训练近邻。
+  limitation: 本次未据摘要推断具体实现、复现成熟度或IC效果。
+  extra_urls: []
+- id: R15
+  title: Masked Autoencoders for Point Cloud Self-Supervised Learning (Point-MAE)
+  publication_status: ECCV 2022
+  url: https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/800_ECCV_2022_paper.php
+  verification: 正式论文页与方法
+  useful_for: 点云掩蔽重建基线。
+  limitation: 自然物体预训练需检查细线、稀有接触和绝对尺度保留。
+  extra_urls: []
+- id: R16
+  title: 'Point Transformer V3: Simpler, Faster, Stronger'
+  publication_status: CVPR 2024
+  url: https://openaccess.thecvf.com/content/CVPR2024/html/Wu_Point_Transformer_V3_Simpler_Faster_Stronger_CVPR_2024_paper.html
+  verification: 论文记录与官方仓库
+  useful_for: 高效点云序列化和局部注意力。
+  limitation: 空间排序/量化索引不能代替精确坐标；本报告未实跑IC适配。
+  extra_urls:
+  - https://github.com/Pointcept/PointTransformerV3
+- id: R17
+  title: 'Sonata: Self-Supervised Learning of Reliable Point Representations'
+  publication_status: CVPR 2025
+  url: https://arxiv.org/html/2503.16429v1
+  verification: 全文方法
+  useful_for: 局部点表示和自监督学习的强起点。
+  limitation: 场景语义评测不能直接证明工程级尺寸敏感性。
+  extra_urls: []
+- id: R18
+  title: 'Concerto: Joint 2D-3D Self-Supervised Learning Emerges Spatial Representations'
+  publication_status: NeurIPS 2025
+  url: https://papers.nips.cc/paper_files/paper/2025/hash/649a31f2cb31a73b92c68b15bbf44442-Abstract-Conference.html
+  verification: 正式论文与方法
+  useful_for: 联合二维/三维自监督与对应学习。
+  limitation: 二维投影缺失的三维私有信息不能被一致性损失抹平。
+  extra_urls: []
+- id: R19
+  title: 'Utonia: Toward One Encoder for All Point Clouds'
+  publication_status: ICML 2026
+  url: https://proceedings.mlr.press/v306/zhang26gs.html
+  verification: 正式论文页
+  useful_for: 跨点云域共享encoder的参考。
+  limitation: 跨自然/机器人域不自动等于跨PDK、材料与物理任务。
+  extra_urls: []
+- id: R20
+  title: 'Uni3D: Exploring Unified 3D Representation at Scale'
+  publication_status: ICLR 2024
+  url: https://proceedings.iclr.cc/paper_files/paper/2024/hash/cc2c03ce028a1d6cbed6f98cede7f5a9-Abstract-Conference.html
+  verification: 正式论文页与方法记录
+  useful_for: 大规模3D表征及跨模态对齐。
+  limitation: 文本/视觉语义目标与细粒度工程几何目标不同。
+  extra_urls: []
+- id: R21
+  title: 'OctFormer: Octree-based Transformers for 3D Point Clouds'
+  publication_status: SIGGRAPH 2023
+  url: https://arxiv.org/abs/2305.03045
+  verification: 论文方法
+  useful_for: 八叉树点云注意力与可扩展空间索引。
+  limitation: 不是现成的多材料cut-cell或无损几何模型。
+  extra_urls: []
+- id: R22
+  title: Learning Mesh-Based Simulation with Graph Networks
+  publication_status: ICLR 2021
+  url: https://arxiv.org/abs/2010.03409
+  verification: 论文方法
+  useful_for: MeshGraphNets的网格局部传播与仿真学习。
+  limitation: 材料界面、网格变化和预训练迁移需另测。
+  extra_urls: []
+- id: R23
+  title: Geometry-Informed Neural Operator for Large-Scale 3D PDEs (GINO)
+  publication_status: NeurIPS 2023
+  url: https://arxiv.org/abs/2309.00583
+  verification: 论文方法
+  useful_for: 不规则几何、latent算子和空间查询接口。
+  limitation: 粗latent分辨率可能影响极薄结构。
+  extra_urls: []
+- id: R24
+  title: 'Universal Physics Transformers: A Framework For Efficiently Scaling Neural Operators'
+  publication_status: NeurIPS 2024
+  url: https://arxiv.org/html/2402.12365v2
+  verification: 全文方法
+  useful_for: 高效latent演化及查询式物理读出。
+  limitation: 通用接口不等于已经学习任意材料与边界条件。
+  extra_urls: []
+- id: R25
+  title: 'DoMINO: A Decomposable Multi-scale Iterative Neural Operator for Modeling Large Scale Engineering Simulations'
+  publication_status: 2025 预印本
+  url: https://arxiv.org/abs/2501.13350
+  verification: 论文方法
+  useful_for: 多尺度局部几何与工程场查询。
+  limitation: 需针对IC接口、细结构与标签成本评估。
+  extra_urls: []
+- id: R26
+  title: 'MIONet: Learning Multiple-Input Operators via Tensor Product'
+  publication_status: '2022'
+  url: https://arxiv.org/abs/2202.06137
+  verification: 论文方法
+  useful_for: 几何/材料/激励等多输入函数条件化的算子思路。
+  limitation: 简单增加输入分支并不能保证可辨识和泛化。
+  extra_urls: []
+- id: R27
+  title: Solving parametric elliptic interface problems via interfaced operator network (IONet)
+  publication_status: JCP 2024；预印本2023
+  url: https://arxiv.org/abs/2308.14537
+  verification: 作者全文
+  useful_for: 界面两侧算子及不连续系数问题。
+  limitation: 具体界面条件和方程类有限，不能替代全类物理建模。
+  extra_urls:
+  - https://lsec.cc.ac.cn/~lubz/Publication/2024-JCP-IONet.pdf
+- id: R28
+  title: 'ϕ-DeepONet: A Discontinuity Capturing Neural Operator'
+  publication_status: 2026 预印本
+  url: https://arxiv.org/abs/2604.08076
+  verification: 摘要
+  useful_for: 利用界面描述处理不连续响应的候选思路。
+  limitation: 已核摘要描述的实验为1D/2D；3D IC适配是待验证方案。
+  extra_urls: []
+- id: R29
+  title: 'Enforcing exact physics in scientific machine learning: a data-driven exterior calculus on graphs'
+  publication_status: JCP 2022；预印本2020
+  url: https://arxiv.org/abs/2012.11799
+  verification: 论文方法
+  useful_for: 固定拓扑关系、学习度量或本构的结构保持思路。
+  limitation: 理论保证依赖原构造；随意修改网络后不能沿用保证。
+  extra_urls: []
+- id: R30
+  title: 'Weisfeiler and Lehman Go Cellular: CW Networks'
+  publication_status: NeurIPS 2021
+  url: https://papers.neurips.cc/paper_files/paper/2021/hash/157792e4abb490f99dbd738483e0d2d4-Abstract.html
+  verification: 正式论文与方法
+  useful_for: cell-complex和高阶关系学习。
+  limitation: 表达力结论不能直接等同于带连续几何属性的本任务结论。
+  extra_urls: []
+- id: R31
+  title: 'From Cheap Geometry to Expensive Physics: A Physics-agnostic Pretraining Framework for Neural Operators'
+  publication_status: ICLR 2026
+  url: https://proceedings.iclr.cc/paper_files/paper/2026/hash/df656d6ed77b565e8dcdfbf568aead0a-Abstract-Conference.html
+  verification: 正式论文与方法
+  useful_for: 廉价几何预训练迁移昂贵物理任务的直接近邻。
+  limitation: 本课题需进一步证明多材料界面、IC细结构与新工艺迁移的增量。
+  extra_urls: []
+- id: R32
+  title: 'Poseidon: Efficient Foundation Models for PDEs'
+  publication_status: NeurIPS 2024
+  url: https://arxiv.org/abs/2405.19101
+  verification: 摘要与论文记录
+  useful_for: 跨PDE预训练与迁移评估的参考。
+  limitation: 主要实验设定与3D IC多材料几何不相同。
+  extra_urls: []
+- id: R33
+  title: 'DeepLayout: Learning Neural Representations of Circuit Placement Layout'
+  publication_status: ICML 2025
+  url: https://proceedings.mlr.press/v267/zhao25d.html
+  verification: 正式论文与方法
+  useful_for: EDA布局表示与可复用预训练。
+  limitation: placement层次不同于器件/互连三维材料实体。
+  extra_urls: []
+- id: R34
+  title: Bridging Hotspot Detection and Mask Optimization via Domain-Crossing Masked Layout Modeling (LUM)
+  publication_status: TODAES 2025
+  url: https://www.cse.cuhk.edu.hk/~byu/papers/J134-TODAES2025-MLAE.pdf
+  verification: 作者全文
+  useful_for: 版图掩蔽预训练及任务间复用。
+  limitation: 二维热点/掩膜任务不提供三维物性迁移结论。
+  extra_urls: []
+- id: R35
+  title: 'From Contrastive to Generative Alignment: Large-Scale Hierarchical Multi-Modal Pre-training for Hotspot
+    Detection (CAGE-HSD)'
+  publication_status: TCAD 2026
+  url: https://www.cse.cuhk.edu.hk/~byu/papers/J192-TCAD2026-CAGE-HSD.pdf
+  verification: 作者全文
+  useful_for: 层次化多模态版图预训练与对齐。
+  limitation: 具体二维任务标签和模态信息量须与新任务区分。
+  extra_urls: []
+- id: R36
+  title: 'iPCL: Pre-training for Chip Layout'
+  publication_status: ASPDAC 2026 邀请论文
+  url: https://xingquan-li.github.io/docs/paper/26-ASPDAC26-iPCL.pdf
+  verification: 作者全文
+  useful_for: 芯片布局预训练的动机、方法与下游组织参考。
+  limitation: 不能仅凭chip layout名称把它视为精确多材料3D编码器。
+  extra_urls: []
+- id: R37
+  title: A Self-Supervised Learning of a Foundation Model for Analog Layout Design Automation
+  publication_status: TCSI 2025／作者预印本
+  url: https://arxiv.org/abs/2503.22143
+  verification: 摘要与方法记录
+  useful_for: 模拟版图自监督和多任务基础表示。
+  limitation: 与本报告结构粒度、三维输入及材料任务需逐项比较。
+  extra_urls: []
+- id: R38
+  title: 'DeepRWCap: Neural-Guided Random-Walk Capacitance Solver for IC Design'
+  publication_status: AAAI 2026
+  url: https://arxiv.org/html/2511.06831v2
+  verification: 全文方法
+  useful_for: 学习与三维随机游走电容求解的结合。
+  limitation: 加速求解器与通用冻结encoder是不同主张。
+  extra_urls:
+  - https://doi.org/10.1609/aaai.v40i2.37066
+- id: R39
+  title: 'AttentionCap: Transformer Based Capacitance Matrix Learning Toward Full-Chip Extraction'
+  publication_status: DAC 2026
+  url: https://arxiv.org/abs/2606.08161
+  verification: 摘要及此前全文方法
+  useful_for: 二维截面电容矩阵、对称输出与跨工艺条件化。
+  limitation: 其二维结果不能当作三维几何迁移证据。
+  extra_urls: []
+- id: R40
+  title: 'CapBench: A Multi-PDK Dataset for Machine-Learning-Based Post-Layout Capacitance Extraction'
+  publication_status: DAC 2026
+  url: https://arxiv.org/abs/2604.11202
+  verification: 全文相关章节与官方仓库
+  useful_for: 多工艺三维窗口、RWCap标签与CNN/PCT/GNN基线。
+  limitation: 核查归档字段、局部端口与来源划分；数据集本身不保证材料变化/跨任务覆盖。
+  extra_urls:
+  - https://github.com/THU-numbda/CapBench
+- id: R41
+  title: '3D-ICE: 3D IC Emulator — EPFL official project'
+  publication_status: 官方项目；v4.0相关资料2025–2026
+  url: https://www.epfl.ch/labs/esl/research/open-source-tools-datasets/3d-ice/
+  verification: 官方项目页
+  useful_for: GDS材料分布、各向异性和非均匀网格的紧凑热模型。
+  limitation: 不能与任意精细材料界面的FEM真值混用。
+  extra_urls: []
+- id: R42
+  title: MFEM — Example Codes
+  publication_status: 官方文档
+  url: https://mfem.org/examples/
+  verification: 官方示例索引
+  useful_for: 有限元及时间相关热方程的可实现起点。
+  limitation: 需自行建立材料、BC、网格和收敛协议；不是现成IC数据集。
+  extra_urls: []
+- id: R43
+  title: ASAP7 Predictive PDK — OpenROAD repository
+  publication_status: 官方维护仓库
+  url: https://github.com/The-OpenROAD-Project/asap7
+  verification: 官方仓库
+  useful_for: 先进节点预测型工艺与布局来源。
+  limitation: 预测PDK不能等同实际代工制造真值；物性完整性需核查。
+  extra_urls: []
+- id: R44
+  title: SkyWater Open Source PDK
+  publication_status: 官方仓库
+  url: https://github.com/google/skywater-pdk
+  verification: 官方仓库
+  useful_for: 开放工艺、规则和标准单元资产入口。
+  limitation: 开放并不意味着包含完整热/力学/制造模型。
+  extra_urls: []
+- id: R45
+  title: GlobalFoundries 180nm MCU Open Source PDK
+  publication_status: 官方仓库
+  url: https://github.com/google/gf180mcu-pdk
+  verification: 官方仓库
+  useful_for: 独立工艺来源和跨工艺实验候选。
+  limitation: 层名重映射不等于真实跨工艺迁移。
+  extra_urls: []
+- id: R46
+  title: IHP Open PDK
+  publication_status: 官方仓库
+  url: https://github.com/IHP-GmbH/IHP-Open-PDK
+  verification: 官方仓库
+  useful_for: 另一开放工艺来源及器件/布局资产。
+  limitation: 必须按具体版本核实许可、stack和任务参数。
+  extra_urls: []
+- id: R47
+  title: 'Learning in the Passive Space: End-to-End Muti-Order Port-Hamiltonian Macromodeling'
+  publication_status: 2026 预印本v3
+  url: https://arxiv.org/html/2611.28778v3
+  verification: 全文方法
+  useful_for: 通过结构化输出限制被动宏模型空间。
+  limitation: 不等同几何预训练；原题Muti拼写按来源保留。
+  extra_urls: []
+- id: R48
+  title: 'PCBFormer: Understanding 3D Structure of Real-World PCB Traces for S-Parameter Prediction'
+  publication_status: ICCAD 2025
+  url: https://doi.org/10.1109/ICCAD66269.2025.11240981
+  verification: 作者公开论文目录与论文元数据
+  useful_for: 三维导体结构到频域响应的相关任务。
+  limitation: 本次未充分读取方法正文，不据标题推断具体架构或复现实效。
+  extra_urls:
+  - https://tjpaik.github.io/
+- id: R49
+  title: 'ABC: A Big CAD Model Dataset For Geometric Deep Learning'
+  publication_status: CVPR 2019
+  url: https://deep-geometry.github.io/abc-dataset/
+  verification: 作者项目页
+  useful_for: 参数化CAD、边界和多分辨率几何初始化。
+  limitation: 机械CAD数据不含可靠IC材料/工艺语义。
+  extra_urls: []
+- id: R50
+  title: 'Shape: A Self-Supervised 3D Geometry Foundation Model for Industrial CAD Analysis'
+  publication_status: 2026 预印本
+  url: https://arxiv.org/abs/2604.22826
+  verification: 摘要
+  useful_for: 结构化latent与工业CAD自监督表示参考。
+  limitation: 摘要中的几何统计重建/检索结果不能证明完整IC细节和物理迁移。
+  extra_urls: []
+- id: R51
+  title: 'Poly2Vec: Polymorphic Fourier-Based Encoding of Geospatial Objects for GeoAI Applications'
+  publication_status: ICML 2025
+  url: https://proceedings.mlr.press/v267/siampou25a.html
+  verification: 正式论文与此前二维研究记录
+  useful_for: 连续几何对象的傅里叶编码，迁移已有二维学习资产。
+  limitation: 有限频率集合不应被称为任意多边形的无损latent。
+  extra_urls: []
+- id: R52
+  title: 'From Tokens to Numbers: Continuous Number Modeling for SVG Generation'
+  publication_status: 2026 预印本
+  url: https://arxiv.org/abs/2602.02820
+  verification: 摘要与此前二维研究记录
+  useful_for: 数值输入/输出与连续坐标建模的思路。
+  limitation: SVG生成与三维工程尺寸理解不同；需检查单位及精度。
+  extra_urls: []
+- id: R53
+  title: Open CASCADE Technology — Modeling Data
+  publication_status: 官方文档
+  url: https://occt3d.com/dev/doc/overview/html/occt_user_guides__modeling_data.html
+  verification: 官方文档
+  useful_for: 几何曲面、曲线与拓扑实体的数据结构。
+  limitation: CAD内核精度、布尔容差与离散采样误差要单独记录。
+  extra_urls: []
+- id: R54
+  title: KLayout — DRC Runsets / Layer Reference
+  publication_status: 官方文档
+  url: https://www.klayout.de/doc/manual/drc_runsets.html
+  verification: 官方文档
+  useful_for: 确定性几何操作、间距/宽度等规则查询及单位。
+  limitation: 二维规则操作不是完整三维物理模拟。
+  extra_urls:
+  - https://www.klayout.de/doc/about/drc_ref_layer.html
+- id: R55
+  title: OpenROAD Flow Scripts
+  publication_status: 官方文档与仓库
+  url: https://openroad-flow-scripts.readthedocs.io/en/latest/
+  verification: 官方流程资料
+  useful_for: 可复现RTL到GDS来源与跨设计数据生成。
+  limitation: 来源/配置独立性与完整stack另行审计。
+  extra_urls:
+  - https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts
+- id: R56
+  title: CircuitNet — Dataset Download and Raw Data
+  publication_status: 官方项目
+  url: https://circuitnet.github.io/intro/download.html
+  verification: 官方下载与原始数据说明
+  useful_for: netlist、LEF/DEF和不同EDA任务特征。
+  limitation: 缺少cell几何/stack时不能当完整三维材料布局数据。
+  extra_urls:
+  - https://github.com/circuitnet/CircuitNet
+example_capability_topological_order:
+- E01
+- B03
+- E02
+- E05
+- I01
+- I02
+- I05
+- I06
+- I08
+- A01
+- B01
+- E04
+- A02
+- B02
+- B04
+- B05
+- B07
+- B08
+- C01
+- D01
+- D02
+- D07
+- E06
+- F01
+- G01
+- A03
+- A05
+- A06
+- A08
+- C02
+- C04
+- C05
+- C07
+- D03
+- D04
+- D05
+- D06
+- E03
+- F02
+- F03
+- F04
+- F05
+- G04
+- G05
+- H01
+- H04
+- H05
+- H06
+- I03
+- A04
+- A07
+- B06
+- C03
+- C06
+- C08
+- D08
+- F06
+- F07
+- F08
+- G02
+- G03
+- G08
+- H02
+- H07
+- I04
+- I07
+- E07
+- G06
+- G07
+- H03
+- H08
+- E08

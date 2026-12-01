@@ -6,7 +6,7 @@
 
 **证据范围：** 核查了公开论文入口、作者仓库、官方申请页面，并下载阅读了作者公开的 PKP 设计规则、模型和寄生提取手册。没有取得任何新的受限规则包，没有替用户申请或签署协议，也没有在本次调研中跑通新 PDK。下文的实施方案和选题判断不是已经完成的实验。
 
-配套阅读：[先进工艺标准单元研究综述](Advanced_Node_Standard_Cell_Libraries_GAA_CFET_Survey_20261021.md)、[传统 EDA 算法的研究空间](Traditional_EDA_Algorithms_Research_Space_Beyond_AI_20261021.md)。
+配套阅读：[先进工艺标准单元研究综述](Advanced_Node_Standard_Cell_Libraries_GAA_CFET_Survey_20261021.md)、[传统 EDA 算法的研究空间](../eda-algorithms/Traditional_EDA_Algorithms_Research_Space_Beyond_AI_20261021.md)。
 
 ## 1. 最重要的判断
 
